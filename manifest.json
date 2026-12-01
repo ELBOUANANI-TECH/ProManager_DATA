@@ -1,7 +1,20 @@
 {
   "amhs": [
         { "name": "AIDA MANUAL ADMIN", "fileName": "AIDA MANUAL ADMIN.html" },
-        { "name": "CADAS MANUAL ADMIN", "fileName": "CADAS MANUAL ADMIN.html" }     
+        { "name": "CADAS MANUAL ADMIN", "fileName": "CADAS MANUAL ADMIN.html" },
+    { "name": "CCMS MANUAL ADMIN", "fileName": "CCMS MANUAL ADMIN.html" },
+    { "name": "CCMS MANUAL USER", "fileName": "CCMS MANUAL USER.html" },
+    { "name": "CLAMAV MANUAL ", "fileName": "CLAMAV MANUAL.html" },
+    { "name": "TCP CONNECTION AIDA_CADAS", "fileName": "CONNECTION TCP AIDA CADAS.html" },
+    { "name": "CREATION MAILBOX", "fileName": "CREATION MAILBOX AMHS AFTN.html" },
+    { "name": "CREATION MTA P1", "fileName": "CREATION P1 MTA.html" },
+    { "name": "INSTALLATION CADAS TERMINAL", "fileName": "INSTALLATION CADAS TERMINAL.html" },
+    { "name": "MAINTENANCE PREVENTIVE AMHS", "fileName": "MAINTENANCE PREVENTIVE AMHS.html" },
+    { "name": "PRINTER CONFIGURATION", "fileName": "PRINTER CONFIGURATION.html" },
+    { "name": "REMOTE CADAS INSTALL", "fileName": "REMOTE CADAS INSTALL.html" },
+    { "name": "VPN SWITCH ROUTERS", "fileName": "ROUTERS SWITCH VPN.html" },
+    { "name": "SWITCH MANUAL AMHS", "fileName": "SWITCH MANUAL AMHS.html" }
+    
   ],
   "aim": [
     { "name": "Access CRONOS", "fileName": "Access_CRONOS_externe.html" },
