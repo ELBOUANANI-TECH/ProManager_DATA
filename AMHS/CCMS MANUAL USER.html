@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CCMS User Procedures</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar { height: 5px; }
+        .command::-webkit-scrollbar-track { background: #2d3748; border-radius: 4px; }
+        .command::-webkit-scrollbar-thumb { background: #ff9900; border-radius: 4px; }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        .toc ul { list-style-type: none; padding: 0; margin: 0; }
+        .toc li { margin: 2px 0; }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+        }
+
+        .toc a:active { background-color: rgba(0, 86, 179, 0.15); }
+
+        .chapter { margin-bottom: 28px; }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong { color: #c44500; font-weight: 700; }
+        .command b { color: #ffcc00; font-weight: 800; }
+        .warning strong, .note strong, .info strong { color: inherit; }
+        .warning b, .note b, .info b { color: #c44500; }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .command { -webkit-font-smoothing: antialiased; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER - inline styles for Android WebView compatibility -->
+        <div style="text-align:center; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid #0056b3;">
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">CCMS</div>
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">User Procedures</div>
+        </div>
+
+        <div class="toc" id="top">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#ch3">3. Desktop Operations</a></li>
+                <li><a href="#ch4">4. WebGu Operations</a></li>
+                <li><a href="#ch5">5. Configuration Basics</a></li>
+                <li><a href="#ch6">6. Clustering - High Availability</a></li>
+                <li><a href="#ch7">7. Contingency Switchover</a></li>
+                <li><a href="#ch8">8. Contingency Switchover Procedures</a></li>
+                <li><a href="#ch9">9. Contingency Switchover Auxiliary Procedures</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter" id="ch3">
+            <h2>3. Desktop Operations</h2>
+
+            <h3>3.1 Login Procedure</h3>
+
+            <div class="procedure">
+                <h4>System Login</h4>
+                <div class="step">Depending on configuration, provide login credentials if required</div>
+                <div class="step">Subsystems with automatic start begin initialization before login</div>
+                <div class="step">Graphic display subsystems start after login completion</div>
+            </div>
+
+            <h3>3.2 Panel Navigation</h3>
+
+            <div class="procedure">
+                <h4>Access Panel Functions</h4>
+                <div class="step">Click <b>Applications</b> for CCMS-managed applications</div>
+                <div class="step">Click <b>Places</b> for computer location access</div>
+                <div class="step">Click <b>System</b> for User Manual PDF access</div>
+                <div class="step">Click <b>Terminal Icon</b> to start terminal session</div>
+                <div class="step">Use <b>Task Bar</b> to manage running programs</div>
+                <div class="step">Switch between <b>Workspaces</b> for different desktop views</div>
+                <div class="step">Monitor system status via <b>Monitoring Meters</b></div>
+            </div>
+
+            <h3>3.3 Desktop Status Information</h3>
+
+            <div class="procedure">
+                <h4>Interpret Status Information</h4>
+                <div class="step">Check <b>CCMS</b> status: "all services running" indicates normal operation</div>
+                <div class="step">Review subsystem status indicators:
+                    <div class="command">Started</div>
+                    <div class="command">Stopped</div>
+                    <div class="command">Partial</div>
+                    <div class="command">Unknown</div>
+                </div>
+                <div class="step">Note cluster status for Linux-HA failover clusters</div>
+                <div class="step">Identify active location via asterisk (*) in virtual locations</div>
+            </div>
+
+            <div class="warning">
+                <strong>Note:</strong> "Started" status only indicates software services were started; this does not necessarily mean they are <b>fully operational!</b>
+            </div>
+
+            <h3>3.4 Applications Menu Operations</h3>
+
+            <div class="procedure">
+                <h4>Access Applications Menu</h4>
+                <div class="step">Select <b>Shutdown Local Platform</b> to power down current platform</div>
+                <div class="step">Select <b>Reboot Local Platform</b> to restart current platform</div>
+                <div class="step">Use <b>Mount/Unmount USB Storage Device</b> for USB media management</div>
+                <div class="step">Select <b>Take Screenshot</b> to capture screen content</div>
+                <div class="step">Use <b>Show log files</b> to access important system logs</div>
+                <div class="step">Select <b>Close all notifications</b> to clear pop-up messages</div>
+            </div>
+
+            <h3>3.5 CCMS Application Menu</h3>
+
+            <div class="procedure">
+                <h4>CCMS-Specific Operations</h4>
+                <div class="step">Select <b>Start CCMS WebGu</b> to open web configuration interface</div>
+                <div class="step">Use <b>Activate Configuration</b> (startup servers only) to apply edited configuration</div>
+                <div class="step">Select <b>Check configuration</b> to verify startup server consistency</div>
+                <div class="step">Use <b>Reconfigure local platform</b> to apply configuration changes</div>
+                <div class="step">Select <b>Remove drift file</b> to resolve time synchronization issues</div>
+                <div class="step">Use <b>Perform Switchover</b> for location switchover operations</div>
+            </div>
+
+            <h3>3.6 HA Cluster Control</h3>
+
+            <div class="procedure">
+                <h4>Cluster Management</h4>
+                <div class="step">Select <b>Cleanup All Resources</b> to reset cluster maintenance mode</div>
+                <div class="step">Use <b>Make Node Online</b> to set node to online state</div>
+                <div class="step">Select <b>Make Node Standby</b> to set node to standby state</div>
+                <div class="step">Use <b>Show Cluster Status</b> to view cluster status information</div>
+                <div class="step">Select <b>Start Cluster</b> to start all cluster resources</div>
+                <div class="step">Use <b>Stop Cluster</b> to stop all cluster resources</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter" id="ch4">
+            <h2>4. WebGu Operations</h2>
+
+            <h3>4.1 WebGu Access</h3>
+
+            <div class="procedure">
+                <h4>Login to WebGu</h4>
+                <div class="step">Select <b>Start CCMS WebGu</b> from Applications/Start menu</div>
+                <div class="step">Enter login credentials:
+                    <div class="command">User: admin</div>
+                    <div class="command">Password: admin</div>
+                </div>
+                <div class="step">Access WebGu main menu after successful authentication</div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> Passwords can be changed in Global Settings of Configuration Editor
+            </div>
+
+            <h3>4.2 Configuration Editing</h3>
+
+            <div class="procedure">
+                <h4>Edit Current Configuration</h4>
+                <div class="step">Select <b>Edit Configuration</b> from main menu</div>
+                <div class="step">Choose <b>edit the currently active configuration</b></div>
+                <div class="step">Resolve editing conflicts if detected</div>
+                <div class="step">Make configuration changes in Configuration Editor</div>
+                <div class="step">Click <b>Save</b> to store changes</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Restore Former Configuration</h4>
+                <div class="step">Select <b>Edit Configuration</b> from main menu</div>
+                <div class="step">Choose <b>restore and edit a former configuration</b></div>
+                <div class="step">Select desired previous configuration from list</div>
+                <div class="step">Edit and save configuration as needed</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start with Empty Configuration</h4>
+                <div class="step">Select <b>Edit Configuration</b> from main menu</div>
+                <div class="step">Choose <b>start with an empty configuration</b></div>
+                <div class="step">Define new configuration settings from scratch</div>
+            </div>
+
+            <h3>4.3 Configuration Activation</h3>
+
+            <div class="procedure">
+                <h4>Activate Edited Configuration</h4>
+                <div class="step">After saving configuration, return to main menu</div>
+                <div class="step">Click <b>distribute the edited configuration to all startup servers</b></div>
+                <div class="step">Monitor activation process for completion</div>
+                <div class="step">Verify successful distribution to all startup servers</div>
+            </div>
+
+            <div class="warning">
+                <strong>Important:</strong> There is <b>no confirmation prompt</b> for activation! Unsaved changes are discarded.
+            </div>
+
+            <h3>4.4 Configuration Viewing and Comparison</h3>
+
+            <div class="procedure">
+                <h4>View Configuration</h4>
+                <div class="step">Select <b>View Configuration</b> from main menu</div>
+                <div class="step">Choose configuration to view from available options</div>
+                <div class="step">Review textual representation of configuration</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Compare Configurations</h4>
+                <div class="step">Select <b>Compare Configurations</b> from main menu</div>
+                <div class="step">Choose two configurations to compare from drop-down lists</div>
+                <div class="step">Click <b>compare</b> to view differences</div>
+                <div class="step">Interpret results:
+                    <div class="command">-</div> (item in first but not second configuration)
+                    <div class="command">+</div> (item in second but not first configuration)
+                </div>
+            </div>
+
+            <h3>4.5 Configuration Editor Operations</h3>
+
+            <div class="procedure">
+                <h4>Use Configuration Editor</h4>
+                <div class="step">Click <b>Consistency Check</b> to verify configuration settings</div>
+                <div class="step">Use <b>Import</b> to load existing XML configuration file</div>
+                <div class="step">Use <b>Export</b> to save current configuration in XML format</div>
+                <div class="step">Click <b>Help</b> for context-sensitive assistance</div>
+                <div class="step">Use standard editing functions:
+                    <div class="command">add</div>
+                    <div class="command">edit</div>
+                    <div class="command">copy</div>
+                    <div class="command">delete</div>
+                </div>
+            </div>
+
+            <h3>4.6 Location Configuration</h3>
+
+            <div class="procedure">
+                <h4>Add/Edit Location</h4>
+                <div class="step">Enter <b>Location Name</b> and <b>Domain</b></div>
+                <div class="step">Configure up to 4 startup server IP addresses</div>
+                <div class="step">Select NTP Daemon type (<b>chrony</b> or <b>ntpd</b>)</div>
+                <div class="step">Configure NTP server settings and preferences</div>
+                <div class="step">Set external DNS servers if required</div>
+                <div class="step">Configure isolated location setting as needed</div>
+            </div>
+
+            <h3>4.7 Platform Configuration</h3>
+
+            <div class="procedure">
+                <h4>Add/Edit Platform</h4>
+                <div class="step">Select <b>Location</b> for platform</div>
+                <div class="step">Enter <b>Host Name</b> and <b>Description</b></div>
+                <div class="step">Configure <b>LAN Address</b> and <b>Platform Type</b></div>
+                <div class="step">Set platform-specific settings:
+                    <div class="command">NTP Supervision</div>
+                    <div class="command">Allow Remote Control</div>
+                    <div class="command">Automatic Updates</div>
+                    <div class="command">Receive Notifications</div>
+                </div>
+                <div class="step">Configure IP addresses and network settings</div>
+            </div>
+
+            <h3>4.8 System/Subsystem Configuration</h3>
+
+            <div class="procedure">
+                <h4>Add/Edit System</h4>
+                <div class="step">Enter <b>System Name</b></div>
+                <div class="step">Select <b>Location</b> for system operation</div>
+                <div class="step">Choose <b>Software Version</b></div>
+                <div class="step">Set <b>Enabled</b> status</div>
+                <div class="step">Configure switchover groups if applicable</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Configure Subsystems</h4>
+                <div class="step">Add/edit subsystem entries</div>
+                <div class="step">Assign platforms for each location scenario</div>
+                <div class="step">Set <b>Enabled</b> and <b>Autostart</b> parameters</div>
+                <div class="step">Configure specific subsystem settings as required</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter" id="ch5">
+            <h2>5. Configuration Basics</h2>
+
+            <h3>5.1 Configuration Change Workflow</h3>
+
+            <div class="procedure">
+                <h4>Standard Configuration Change</h4>
+                <div class="step"><b>Edit configuration</b> via WebGu</div>
+                <div class="step"><b>Save configuration</b> changes</div>
+                <div class="step"><b>Activate configuration</b> to distribute to startup servers</div>
+                <div class="step"><b>Reconfigure platform(s)</b> to apply changes</div>
+            </div>
+
+            <div class="info">
+                <strong>Workflow Note:</strong> Saved configurations are <b>not active</b> until manually activated and distributed to startup servers.
+            </div>
+
+            <h3>5.2 Platform Reconfiguration</h3>
+
+            <div class="procedure">
+                <h4>Reconfigure Platforms</h4>
+                <div class="step">After configuration activation, select <b>Control Platforms and Systems</b></div>
+                <div class="step">Choose <b>platform operations</b></div>
+                <div class="step">Select platforms requiring reconfiguration</div>
+                <div class="step">Click <b>reconfigure</b> to apply changes</div>
+            </div>
+
+            <div class="warning">
+                <strong>Important:</strong> Ensure all platforms hosting affected systems/subsystems are reconfigured to avoid <b>configuration mismatches</b>.
+            </div>
+
+            <h3>5.3 Problem Report Data Collection</h3>
+
+            <div class="procedure">
+                <h4>Collect Diagnostic Information</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Ensure 15 GB disk space available</div>
+                <div class="step">Run collection script:
+                    <div class="command">collect_info.sh</div>
+                </div>
+                <div class="step">Repeat on all platforms (physical and virtual)</div>
+                <div class="step">Send archives and problem description to FCO</div>
+            </div>
+
+            <div class="warning">
+                <strong>Note:</strong> Do <b>not reboot</b> system immediately when problems occur — diagnostic data may be lost.
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter" id="ch6">
+            <h2>6. Clustering - High Availability</h2>
+
+            <h3>6.1 Cluster Components</h3>
+
+            <div class="info">
+                <strong>Cluster Components:</strong>
+                <div class="command">Pacemaker</div> (service monitoring and management)
+                <div class="command">DRBD®</div> (data synchronization between servers)
+            </div>
+
+            <h3>6.2 DRBD® Status Monitoring</h3>
+
+            <div class="procedure">
+                <h4>Check DRBD® Status</h4>
+                <div class="step">Monitor connection status (<b>cs</b>) for network connectivity</div>
+                <div class="step">Check data status (<b>ds</b>) for synchronization state</div>
+                <div class="step">Review role (<b>ro</b>) for primary/secondary status</div>
+            </div>
+
+            <div class="warning">
+                <strong>Important:</strong> If DRBD® problems are reported, <b>do not reboot</b> or shut down cluster nodes until issues are resolved!
+            </div>
+
+            <h3>6.3 Split Brain Situations</h3>
+
+            <div class="procedure">
+                <h4>Identify Split Brain</h4>
+                <div class="step">Monitor for connection status indicating split brain</div>
+                <div class="step">Check log files for split brain detection messages</div>
+                <div class="step">Verify data inconsistency between nodes</div>
+            </div>
+
+            <div class="warning">
+                <strong>Critical:</strong> Split brain leads to <b>data inconsistency!</b> Resolve immediately after detection.
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="chapter" id="ch7">
+            <h2>7. Contingency Switchover</h2>
+
+            <h3>7.1 Virtual Location Benefits</h3>
+
+            <div class="info">
+                <strong>Virtual Location Benefits:</strong>
+                <div class="command">Application mobility</div> between physical locations
+                <div class="command">Flexible resource allocation</div> during switchover
+                <div class="command">Centralized management</div> of distributed resources
+            </div>
+
+            <h3>7.2 Switchover Consequences</h3>
+
+            <div class="info">
+                <strong>Application Behavior During Switchover:</strong>
+                <div class="command">Stopped in one location, started in another</div>
+                <div class="command">Stopped in one location, not started elsewhere</div>
+                <div class="command">Not running, started as configured</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 8 -->
+        <div class="chapter" id="ch8">
+            <h2>8. Contingency Switchover Procedures</h2>
+
+            <h3>8.1 Pre-switchover System Check</h3>
+
+            <div class="procedure">
+                <h4>System Readiness Verification</h4>
+                <div class="step">Perform overall system status assessment</div>
+                <div class="step">Identify currently active location:
+                    <div class="command">Check CCMS desktop status: Sw. Loc.</div>
+                    <div class="command">Verify CNMS overview map: Switchover State</div>
+                </div>
+                <div class="step">Check system state of target location in CNMS</div>
+                <div class="step">Verify all hardware components in operational state</div>
+                <div class="step">Address any failed components before proceeding</div>
+            </div>
+
+            <div class="warning">
+                <strong>Critical:</strong> When you start a contingency switchover, <b>you cannot cancel it!</b> Wait for completion (10+ minutes).
+            </div>
+
+            <h3>8.2 Scheduled Contingency Switchover</h3>
+
+            <div class="procedure">
+                <h4>Planned Location Transfer</h4>
+                <div class="step">Inform operational personnel of upcoming switchover</div>
+                <div class="step">Perform pre-switchover system check</div>
+                <div class="step">Execute CCMS-based contingency switchover procedure</div>
+                <div class="step">Conduct post-switchover system check</div>
+                <div class="step">Notify personnel of completion</div>
+            </div>
+
+            <div class="info">
+                <strong>Expected Downtime:</strong> Less than <b>10 minutes</b> for service transfer between locations.
+            </div>
+
+            <h3>8.3 Emergency Contingency Switchover</h3>
+
+            <div class="procedure">
+                <h4>Emergency Location Activation</h4>
+                <div class="step">Inform operational personnel of emergency situation</div>
+                <div class="step">Perform pre-switchover system check (damage assessment)</div>
+                <div class="step">Execute CCMS-based contingency switchover procedure</div>
+                <div class="step">Conduct post-switchover system check</div>
+                <div class="step">Notify personnel of completion</div>
+                <div class="step">Consider shutting down damaged servers on former active site</div>
+            </div>
+
+            <div class="info">
+                <strong>Activation Time:</strong> Less than <b>10 minutes</b> to activate contingency site.
+            </div>
+
+            <h3>8.4 Manual Emergency Switchover (Worst Case)</h3>
+
+            <div class="procedure">
+                <h4>Manual Configuration-Based Switchover</h4>
+                <div class="step">Be physically present at target activation site</div>
+                <div class="step">Assess contingency system state via CNMS</div>
+                <div class="step">Replace faulty servers with spare parts if needed</div>
+                <div class="step">Start CCMS WebGu via Linux application menu</div>
+                <div class="step">Edit currently active configuration</div>
+                <div class="step">Select virtual location and toggle active location</div>
+                <div class="step">Save and activate changed configuration</div>
+                <div class="step">Reconfigure all available platforms or reboot systems</div>
+                <div class="step">Perform post-switchover system check</div>
+                <div class="step">Notify personnel of completion</div>
+            </div>
+
+            <div class="info">
+                <strong>Activation Time:</strong> Less than <b>15 minutes</b> for worst-case scenario activation.
+            </div>
+
+            <h3>8.5 Post-switchover System Check</h3>
+
+            <div class="procedure">
+                <h4>System Verification After Switchover</h4>
+                <div class="step">Identify currently active location</div>
+                <div class="step">Check hardware status of active location in CNMS</div>
+                <div class="step">Verify application status of active location</div>
+                <div class="step">Assess status of non-active location</div>
+                <div class="step">Identify and address any failed components</div>
+                <div class="step">Confirm system has regained contingency capability</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 9 -->
+        <div class="chapter" id="ch9">
+            <h2>9. Contingency Switchover Auxiliary Procedures</h2>
+
+            <h3>9.1 CCMS-Based Switchover</h3>
+
+            <div class="procedure">
+                <h4>Standard Switchover Procedure</h4>
+                <div class="step">Identify platform hosting contingency switchover daemon</div>
+                <div class="step">Access identified platform</div>
+                <div class="step">Open Linux application menu</div>
+                <div class="step">Select CCMS menu entry</div>
+                <div class="step">Click <b>Perform Switchover to Location …</b></div>
+                <div class="step">Enter root password to confirm and start switchover</div>
+                <div class="step">Monitor switchover completion</div>
+            </div>
+
+            <div class="warning">
+                <strong>Important:</strong> When you start a contingency switchover, <b>you cannot cancel it!</b> Wait for completion (10+ minutes).
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <footer>
+            <p><b>CCMS User Manual</b> | © FREQUENTIS COMSOFT 2021 | V1.0</p>
+            <p>FREQUENTIS COMSOFT GmbH | Wachhausstr. 5a, 76227 Karlsruhe, Germany</p>
+        </footer>
+    </div>
+</body>
+</html>

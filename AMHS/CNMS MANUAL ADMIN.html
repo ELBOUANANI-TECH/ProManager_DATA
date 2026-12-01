@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CNMS Administrative Procedures</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar { height: 5px; }
+        .command::-webkit-scrollbar-track { background: #2d3748; border-radius: 4px; }
+        .command::-webkit-scrollbar-thumb { background: #ff9900; border-radius: 4px; }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        .toc ul { list-style-type: none; padding: 0; margin: 0; }
+        .toc li { margin: 2px 0; }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+        }
+
+        .toc a:active { background-color: rgba(0, 86, 179, 0.15); }
+
+        .chapter { margin-bottom: 28px; }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong { color: #c44500; font-weight: 700; }
+        .command b { color: #ffcc00; font-weight: 800; }
+        .warning strong, .note strong, .info strong { color: inherit; }
+        .warning b, .note b, .info b { color: #c44500; }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .command { -webkit-font-smoothing: antialiased; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER - inline styles for Android WebView compatibility -->
+        <div style="text-align:center; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid #0056b3;">
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">CNMS</div>
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">Administrative Procedures</div>
+        </div>
+
+        <div class="toc" id="top">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#ch1">1. User Management</a></li>
+                <li><a href="#ch2">2. Start and Stop CNMS Services</a></li>
+                <li><a href="#ch3">3. CNMS Monitoring</a></li>
+                <li><a href="#ch4">4. CNMS Configuration</a></li>
+                <li><a href="#ch5">5. Backup and Restoration</a></li>
+                <li><a href="#ch6">6. Troubleshooting</a></li>
+                <li><a href="#ch7">7. Software Upgrade</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 1 -->
+        <div class="chapter" id="ch1">
+            <h2>1. User Management</h2>
+
+            <div class="procedure">
+                <h4>Enforce Strong Passwords</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Edit configuration file:
+                    <div class="command">vi /opt/cnms/etc/cnms.ini</div>
+                </div>
+                <div class="step">Set parameter:
+                    <div class="command">strong_passwords = yes</div>
+                </div>
+                <div class="step">Save and exit the file</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Add New User</h4>
+                <div class="step">Open CNMS web interface</div>
+                <div class="step">Navigate to <b>Administration &gt; User administration</b></div>
+                <div class="step">Click <b>Add new CNMS user</b></div>
+                <div class="step">Enter username</div>
+                <div class="step">Select role from dropdown (<b>Administrator</b>, <b>User</b>, <b>Guest</b>)</div>
+                <div class="step">Enter password and confirm</div>
+                <div class="step">Click <b>Add user</b></div>
+            </div>
+
+            <div class="procedure">
+                <h4>Change User Password</h4>
+                <div class="step">Open CNMS web interface</div>
+                <div class="step">Navigate to <b>Administration &gt; User administration</b></div>
+                <div class="step">Click edit icon next to username</div>
+                <div class="step">Enter new password and confirm</div>
+                <div class="step">Click <b>Change password</b></div>
+            </div>
+
+            <div class="note">
+                <strong>Factory Users:</strong>
+                <div class="command">cnmsadmin</div> (Administrator, password: cnmsSMNC)
+                <div class="command">cnms</div> (User, password: cnms)
+                <div class="command">guest</div> (Guest, password: guest)
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="chapter" id="ch2">
+            <h2>2. Start and Stop CNMS Services</h2>
+
+            <div class="procedure">
+                <h4>Start CNMS Service</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Start service:
+                    <div class="command">/etc/init.d/nagios start</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Stop CNMS Service</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Stop service:
+                    <div class="command">/etc/init.d/nagios stop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Restart CNMS Service</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Restart service:
+                    <div class="command">/etc/init.d/nagios restart</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start Apache Webserver</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Start service:
+                    <div class="command">/etc/init.d/cnmsweb start</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Stop Apache Webserver</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Stop service:
+                    <div class="command">/etc/init.d/cnmsweb stop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start SNMP Trap Translator</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Start service:
+                    <div class="command">/etc/init.d/snmptt start</div>
+                </div>
+            </div>
+
+            <div class="info">
+                <strong>Service Boot Order:</strong>
+                <div class="command">1. Mk-EventConsole Server: /etc/init.d/mkeventd</div>
+                <div class="command">2. npcd: /etc/init.d/npcd</div>
+                <div class="command">3. Apache Webserver: /etc/init.d/cnmsweb</div>
+                <div class="command">4. Nagios: /etc/init.d/nagios</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter" id="ch3">
+            <h2>3. CNMS Monitoring</h2>
+
+            <div class="procedure">
+                <h4>Check CNMS Status</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Run command:
+                    <div class="command">/opt/cnms/bin/cnms_status</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Add Self-Monitoring Snapin</h4>
+                <div class="step">Log in to CNMS as <b>Administrator</b> or <b>User</b></div>
+                <div class="step">Navigate to sidebar</div>
+                <div class="step">Add <b>CNMS Self-Monitoring Snapin</b></div>
+                <div class="step">Monitor essential CNMS processes status</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Check Nagios Configuration Syntax</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Run command:
+                    <div class="command">nagios -v /opt/cnms/etc/nagios.cfg</div>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>Important:</strong> Failed components are indicated by <b>bright red background</b> in Snapin
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter" id="ch4">
+            <h2>4. CNMS Configuration</h2>
+
+            <div class="procedure">
+                <h4>Add New Host</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Edit configuration file:
+                    <div class="command">vi /opt/cnms/check_mk/etc/main.mk</div>
+                </div>
+                <div class="step">Add host to all_hosts list:
+                    <div class="command">"hostname.example.com|snmp|linux"</div>
+                </div>
+                <div class="step">Save and exit the file</div>
+                <div class="step">Update configuration:
+                    <div class="command">cmk -O</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Trigger Host Inventory</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">New inventory:
+                    <div class="command">cmk -I hostname</div>
+                </div>
+                <div class="step">Complete inventory:
+                    <div class="command">cmk -II hostname</div>
+                </div>
+                <div class="step">Update configuration:
+                    <div class="command">cmk -O</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Configure SNMP Parameters</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Edit configuration file:
+                    <div class="command">vi /opt/cnms/check_mk/etc/main.mk</div>
+                </div>
+                <div class="step">Modify SNMP communities:
+                    <div class="command">snmp_communities = [ ("community", ["host"]), ]</div>
+                </div>
+                <div class="step">Modify SNMP timing:
+                    <div class="command">snmp_timing = [ ({"retries": 3, "timeout":1}, ALL_HOSTS), ]</div>
+                </div>
+                <div class="step">Save and exit the file</div>
+                <div class="step">Update configuration:
+                    <div class="command">cmk -O</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Modify NagVis Maps</h4>
+                <div class="step">Log in to CNMS as <b>Administrator</b></div>
+                <div class="step">Navigate to NagVis map</div>
+                <div class="step">Select <b>Edit Map &gt; Lock/Unlock all</b></div>
+                <div class="step">Modify objects using context menu</div>
+                <div class="step">Add new objects using <b>Edit Map</b> menu</div>
+                <div class="step">Save changes</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter" id="ch5">
+            <h2>5. Backup and Restoration</h2>
+
+            <div class="procedure">
+                <h4>Create Manual Backup</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Run backup command:
+                    <div class="command">/opt/cnms/bin/cnms_backup</div>
+                </div>
+                <div class="step">Mount USB drive:
+                    <div class="command">usbstick.py</div>
+                </div>
+                <div class="step">Copy backup:
+                    <div class="command">cp -r /opt/cnms-backups/backup_directory /mnt/memstick</div>
+                </div>
+                <div class="step">Unmount USB drive:
+                    <div class="command">usbstick.py</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Restore Backup</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Copy backup files to CNMS server</div>
+                <div class="step">Change to backup directory</div>
+                <div class="step">Run restore:
+                    <div class="command">/opt/cnms/bin/cnms_restore</div>
+                </div>
+                <div class="step">Restart CNMS:
+                    <div class="command">/etc/init.d/nagios restart</div>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>Security Notice:</strong> Use only <b>malware-free</b> USB sticks from trusted sources
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter" id="ch6">
+            <h2>6. Troubleshooting</h2>
+
+            <div class="procedure">
+                <h4>Check Apache Webserver Status</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Check status:
+                    <div class="command">/etc/init.d/cnmsweb status</div>
+                </div>
+                <div class="step">Check processes:
+                    <div class="command">ps aux | grep httpd</div>
+                </div>
+                <div class="step">Check logs:
+                    <div class="command">/var/log/cnms/web/error_log</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Check Nagios Status</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Check processes:
+                    <div class="command">ps aux | grep /opt/cnms/bin/nagios</div>
+                </div>
+                <div class="step">Check logs:
+                    <div class="command">/opt/cnms/var/nagios.log</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Collect Information for FCO Support</h4>
+                <div class="step">Open terminal and log in as <b>root</b></div>
+                <div class="step">Run command:
+                    <div class="command">collect_info</div>
+                </div>
+                <div class="step">Send generated archive to FCO support</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Handle RCS Rack Hardware Failure</h4>
+                <div class="step">Identify failed component in CNMS</div>
+                <div class="step">Click <b>red RCS icon</b> for details</div>
+                <div class="step">Restart corresponding <b>AIDA-NG core</b></div>
+                <div class="step">Monitor status change to green</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="chapter" id="ch7">
+            <h2>7. Software Upgrade</h2>
+
+            <div class="procedure">
+                <h4>Software Upgrade via Kickstart CD</h4>
+                <div class="step">Use FCO Kickstart CD for upgrade</div>
+                <div class="step">Refer to <b>CCMS Administrator Manual</b> for details</div>
+                <div class="step">New CNMS version installs automatically during reconfiguration</div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> CNMS software upgrades are performed during <b>reconfiguration of CNMS server platform</b>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <footer>
+            <p><b>CNMS Administrator Manual</b> | © FREQUENTIS COMSOFT 2021 | V1.0</p>
+            <p>FREQUENTIS COMSOFT GmbH | Wachhausstr. 5a, 76227 Karlsruhe, Germany</p>
+        </footer>
+    </div>
+</body>
+</html>

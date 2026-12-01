@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>AIDA-NG Administrative Procedures</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin: 0 0 6px 0;
+            font-size: 1.3em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        /* Command blocks - single line, horizontal scroll */
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar {
+            height: 5px;
+        }
+        .command::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        .command::-webkit-scrollbar-thumb {
+            background: #ff9900;
+            border-radius: 4px;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        /* TOC */
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        .toc ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            margin: 2px 0;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            /* Tap target comfortable for fingers */
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .toc a:active {
+            background-color: rgba(0, 86, 179, 0.15);
+        }
+
+        .chapter {
+            margin-bottom: 28px;
+        }
+
+        .no-procedures {
+            font-style: italic;
+            color: var(--secondary);
+            text-align: center;
+            padding: 12px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong {
+            color: #c44500;
+            font-weight: 700;
+        }
+
+        .command b {
+            color: #ffcc00;
+            font-weight: 800;
+        }
+
+        /* Warning/note strong keeps its own color */
+        .warning strong, .note strong, .info strong {
+            color: inherit;
+        }
+        .warning b, .note b, .info b {
+            color: #c44500;
+        }
+
+        /* Back to top link */
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        /* High DPI */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .command {
+                -webkit-font-smoothing: antialiased;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align:center; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid #0056b3;">
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">AIDA-NG</div>
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">Administrative Procedures</div>
+        </div>
+
+        <div class="toc" id="top">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#ch2">2. Basic System Configuration</a></li>
+                <li><a href="#ch5">5. AIDA-NG Parameter Backup</a></li>
+                <li><a href="#ch6">6. Start and Stop Subsystems</a></li>
+                <li><a href="#ch7">7. SNMP Supervision Configuration</a></li>
+                <li><a href="#ch8">8. Customer Data</a></li>
+                <li><a href="#ch9">9. Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="chapter" id="ch2">
+            <h2>2. Basic System Configuration</h2>
+
+            <h3>2.1 Switching over with a Single RSS</h3>
+            <div class="procedure">
+                <h4>Create connectivity check file</h4>
+                <div class="step">Create file with content:
+                    <div class="command">OPTIONS="&lt;address options&gt;"</div>
+                </div>
+                <div class="step">Verify/create directory:
+                    <div class="command">/opt/ccms/sw/customer_data/aida/&lt;Systemname:Location&gt;/connectivitycheck.d</div>
+                </div>
+                <div class="step">Place file in <b>customer_data directories</b> on all <b>startup servers</b></div>
+                <div class="step"><b>Reconfigure</b> the system</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter" id="ch5">
+            <h2>5. AIDA-NG Parameter Backup</h2>
+
+            <h3>5.1 Manual Backup</h3>
+            <div class="procedure">
+                <h4>Create manual parameter backup</h4>
+                <div class="step"><b>Stop the RSS</b></div>
+                <div class="step">Change to RSS root path:
+                    <div class="command">cd &lt;rss_root_path&gt;</div>
+                </div>
+                <div class="step">Create backup location:
+                    <div class="command">mkdir /tmp/dbBackup</div>
+                </div>
+                <div class="step">Copy backup:
+                    <div class="command">cp -a Param Oper Cert /tmp/dbBackup</div>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> <b>Automatic backup</b> runs daily at <b>11 pm UTC</b> and stores in RSS root path folder <b>dbBackup</b>
+            </div>
+
+            <h3>5.3 Export and Restore a Backup</h3>
+
+            <div class="procedure">
+                <h4>Export backup</h4>
+                <div class="step">Change to backup folder:
+                    <div class="command">cd /tmp/dbBackup</div>
+                </div>
+                <div class="step">Create compressed copy:
+                    <div class="command">tar jcf /tmp/paramdb.tar.bz2 Param Oper Cert</div>
+                </div>
+                <div class="step">Copy file to <b>external destination</b></div>
+            </div>
+
+            <div class="procedure">
+                <h4>Restore parameters from backup</h4>
+                <div class="warning">
+                    <strong>Warning:</strong> <b>System crash possible!</b> This action will overwrite the <b>entire parameter database</b>
+                </div>
+                <div class="step"><b>Stop all CSSs</b></div>
+                <div class="step"><b>Stop all RSSs</b></div>
+                <div class="step">Make <b>compressed backup</b> available</div>
+                <div class="step">Remove current database:
+                    <div class="command">cd &lt;rss_root_path&gt;</div>
+                    <div class="command">mkdir old</div>
+                    <div class="command">mv Param Oper Cert old/</div>
+                </div>
+                <div class="step">Restore backup:
+                    <div class="command">tar jxpf &lt;path_to_backup&gt;/paramdb.tar.bz2</div>
+                </div>
+                <div class="step"><b>Restart all RSSs</b></div>
+                <div class="step"><b>Restart all CSSs</b></div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter" id="ch6">
+            <h2>6. Start and Stop Subsystems</h2>
+
+            <div class="warning">
+                <strong>Important Safety Instructions:</strong>
+                <div class="step"><b>Stop (all) the CSS(s) first</b></div>
+                <div class="step"><b>Stop (all) the RSS(s) next</b></div>
+                <div class="step"><b>Start all platforms</b> with configured RSS</div>
+                <div class="step">Then <b>start CSS platforms</b> without RSS</div>
+            </div>
+
+            <h3>6.1 Starting/Stopping via Command Line</h3>
+
+            <h4>6.1.1 Starting Local Subsystems</h4>
+            <div class="procedure">
+                <h4>Start local subsystems</h4>
+                <div class="step"><b>Open terminal</b></div>
+                <div class="step"><b>Login</b> as configured user</div>
+                <div class="step">Change to folder:
+                    <div class="command">cd ~/aida-ng/&lt;systemname&gt;/start/</div>
+                </div>
+                <div class="step">Start single subsystem:
+                    <div class="command">./start_0ss02.sh</div>
+                </div>
+                <div class="step">Start all subsystems:
+                    <div class="command">./start_AIDA_system.sh</div>
+                </div>
+            </div>
+
+            <h4>6.1.2 Stopping a Subsystem</h4>
+            <div class="procedure">
+                <h4>Stop subsystem</h4>
+                <div class="step"><b>Open terminal</b></div>
+                <div class="step"><b>Login</b> as configured user</div>
+                <div class="step">Change to folder:
+                    <div class="command">cd ~/aida-ng/&lt;system_name&gt;/start/</div>
+                </div>
+                <div class="step">Stop single subsystem:
+                    <div class="command">./stop_0ss02.sh</div>
+                </div>
+                <div class="step">Stop all subsystems:
+                    <div class="command">./stop_AIDA_system.sh</div>
+                </div>
+            </div>
+
+            <h4>6.1.3 Remote Starting of Subsystems</h4>
+            <div class="procedure">
+                <h4>Remote start subsystems</h4>
+                <div class="step">Login to remote system:
+                    <div class="command">ssh -l &lt;username&gt; &lt;IP of remote system&gt;</div>
+                </div>
+                <div class="step"><b>Enter password</b></div>
+                <div class="step">Change to folder:
+                    <div class="command">cd ~/aida-ng/&lt;system name&gt;/start/</div>
+                </div>
+                <div class="step">Start single subsystem:
+                    <div class="command">./start_Oss&lt;number&gt;.sh remote</div>
+                </div>
+                <div class="step">Start all subsystems:
+                    <div class="command">./start_AIDA_system.sh remote</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="chapter" id="ch7">
+            <h2>7. SNMP Supervision Configuration</h2>
+
+            <div class="procedure">
+                <h4>Determine network interface numbers</h4>
+                <div class="step">Use command:
+                    <div class="command">snmpwalk -v 1 -c public localhost IF-MIB::fDescr</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Check bonded interfaces</h4>
+                <div class="step">Use command:
+                    <div class="command">cat /proc/net/bonding&lt;/bonding master device&gt;</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 8 -->
+        <div class="chapter" id="ch8">
+            <h2>8. Customer Data</h2>
+
+            <h3>8.1 Customer Icons and Sounds</h3>
+            <div class="procedure">
+                <h4>Store customer icons and sounds</h4>
+                <div class="step">Store data to:
+                    <div class="command">.../aida/&lt;system folder&gt;/sounds/</div>
+                </div>
+                <div class="step">Store data to:
+                    <div class="command">.../aida/&lt;system folder&gt;/icons/</div>
+                </div>
+            </div>
+
+            <div class="info">
+                <strong>Info:</strong> Icons must be <b>X PixMap (*.xpm)</b>, <b>32x32 pixels</b>. Audio files must be <b>WAV format (*.wav)</b>
+            </div>
+
+            <h3>8.2 Customer Help</h3>
+            <div class="procedure">
+                <h4>Store customer help files</h4>
+                <div class="step">Store <b>*.htm files</b> to:
+                    <div class="command">.../aida/&lt;system folder&gt;/customer/help/</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 9 -->
+        <div class="chapter" id="ch9">
+            <h2>9. Troubleshooting</h2>
+
+            <h3>9.1 OSS Failure</h3>
+            <div class="procedure">
+                <h4>Restart failed OSS</h4>
+                <div class="step"><b>Open Start menu</b></div>
+                <div class="step">Select command to <b>stop OSS</b></div>
+                <div class="step"><b>Open Start menu</b></div>
+                <div class="step">Select command to <b>start OSS</b></div>
+            </div>
+
+            <h3>9.2 CSS Failure</h3>
+
+            <h4>9.2.1 Failure of One CSS</h4>
+            <div class="procedure">
+                <h4>Restart failed CSS</h4>
+                <div class="step"><b>Open System Commands menu</b></div>
+                <div class="step">Select <b>Restart Core Systems</b></div>
+                <div class="step">Leave <b>default options</b> (Standby and Restart)</div>
+                <div class="step"><b>Click OK</b></div>
+            </div>
+
+            <h4>9.2.2 Failure of Both CSSs</h4>
+            <div class="procedure">
+                <h4>Restart both failed CSSs</h4>
+                <div class="step"><b>Open System Commands menu</b></div>
+                <div class="step">Select <b>Restart Core Systems</b></div>
+                <div class="step">Select: <b>Core Systems: Both</b>, <b>Termination: Restart CSS Application</b></div>
+                <div class="step"><b>Click OK</b></div>
+                <div class="step">If <b>MAINTENANCE state persists</b>, repeat with <b>Termination: Reboot Platform</b></div>
+                <div class="step">If still MAINTENANCE, repeat with <b>Emergency Delete: Legacy PML and X.400 PML</b></div>
+                <div class="warning">
+                    <strong>Warning:</strong> <b>Data loss possible!</b> Deleting PML means potential loss of <b>untransmitted messages</b>
+                </div>
+                <div class="step">If still MAINTENANCE, repeat with <b>Emergency Delete: Reject</b></div>
+                <div class="warning">
+                    <strong>Warning:</strong> <b>Data loss possible!</b> Deleting Reject queues means potential loss of <b>unprocessed messages</b>
+                </div>
+            </div>
+
+            <h4>9.2.3 Common Pitfall</h4>
+            <div class="procedure">
+                <h4>Check CSS operational status</h4>
+                <div class="step">Check <b>OSS status display</b></div>
+                <div class="step">Consult <b>log file</b> on server console</div>
+                <div class="step">Check file:
+                    <div class="command">/home/&lt;username&gt;/aida-ng/&lt;system name&gt;/config/state_Core_&lt;A or B&gt;</div>
+                </div>
+            </div>
+
+            <h3>9.3 RSS Failure</h3>
+
+            <h4>9.3.1 Failure of one RSS</h4>
+            <div class="procedure">
+                <h4>Restart failed RSS</h4>
+                <div class="step">Access <b>local terminal</b> of server hosting failed RSS</div>
+                <div class="step"><b>Open Applications menu</b></div>
+                <div class="step">Select command to <b>restart RSS</b></div>
+            </div>
+
+            <h4>9.3.2 Failure of Both RSSs</h4>
+            <div class="warning">
+                <strong>Critical:</strong> If <b>both RSSs fail</b>, CSSs enter <b>Maintenance state</b> and <b>AIDA-NG cannot provide services!</b>
+            </div>
+            <div class="procedure">
+                <h4>Restart both RSSs</h4>
+                <div class="step">Execute <b>"Failure of one RSS" procedure</b> on each RSS</div>
+            </div>
+
+            <h4>9.3.3 Booting Redundant System in Single RSS Mode</h4>
+            <div class="procedure">
+                <h4>Emergency fix for single RSS mode</h4>
+                <div class="step">Login to OSS as
+                    <div class="command">SUPER_USER</div>
+                    with <b>no password</b>
+                </div>
+                <div class="step"><b>Open System Commands menu</b></div>
+                <div class="step">Select <b>Restart Core Systems</b></div>
+                <div class="step">Select <b>functional RSS</b> as RSS Master</div>
+                <div class="step"><b>Click OK</b></div>
+            </div>
+
+            <div class="procedure">
+                <h4>Permanent fix for single RSS mode</h4>
+                <div class="step">Start <b>CCMS WebGUI</b></div>
+                <div class="step"><b>Edit AIDA-NG system</b></div>
+                <div class="step">Change <b>failed RSS subsystem</b> to <b>DISABLED</b></div>
+                <div class="step"><b>Save configuration</b></div>
+                <div class="step"><b>Activate configuration</b></div>
+                <div class="step"><b>Reconfigure or reboot platforms</b> hosting CSS A, CSS B, and operational RSS</div>
+            </div>
+
+            <h4>9.3.4 Repairing Corrupt Databases</h4>
+            <div class="procedure">
+                <h4>Identify corrupt database</h4>
+                <div class="step">Inspect log file:
+                    <div class="command">aida-ng.log</div>
+                </div>
+                <div class="step">Find <b>top-level directories</b> with errors in RSS root path</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Remove corrupt database</h4>
+                <div class="warning">
+                    <strong>Warning:</strong> <b>Data loss possible!</b> Make sure you are in the <b>correct folder</b>
+                </div>
+                <div class="step">Login as <b>configured user</b> on RSS with corrupt database</div>
+                <div class="step"><b>Stop RSS</b></div>
+                <div class="step">Change to RSS root path:
+                    <div class="command">cd &lt;rss_root_path&gt;</div>
+                </div>
+                <div class="step">Rename folder:
+                    <div class="command">mv &lt;database_name&gt;/ &lt;database_name&gt;.old</div>
+                </div>
+                <div class="step">OR remove database:
+                    <div class="command">rm -rf &lt;database_name&gt;/</div>
+                </div>
+                <div class="step"><b>Restart RSS</b></div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <footer>
+            <p><b>AIDA-NG Administrator Manual</b> | © FREQUENTIS COMSOFT 2021 | V1.0</p>
+        </footer>
+    </div>
+</body>
+</html>

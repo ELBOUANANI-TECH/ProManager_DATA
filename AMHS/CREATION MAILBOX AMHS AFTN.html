@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Création Boîtes aux lettres AFTN & AMHS · AIDA-NG style</title>
+    <style>
+        /* === EXACT AIDA-NG MANUAL STYLE === */
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        /* HEADER — exactly as AIDA manual */
+        .aida-header {
+            text-align: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .aida-header .main-title {
+            color: var(--primary);
+            font-size: 1.3em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .aida-header .sub-info {
+            margin-top: 4px;
+            font-size: 1.0em;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* TOC — exact style */
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            margin: 2px 0;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .toc a:active {
+            background-color: rgba(0, 86, 179, 0.15);
+        }
+
+        /* CHAPTER & headings */
+        .chapter {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        /* PROCEDURE block */
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        /* COMMAND — single line, horizontal scroll, exactly as AIDA */
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar {
+            height: 5px;
+        }
+        .command::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        .command::-webkit-scrollbar-thumb {
+            background: #ff9900;
+            border-radius: 4px;
+        }
+
+        /* NOTE / WARNING / INFO — exact AIDA blocks */
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info-block {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        /* Sub-step */
+        .sub-step {
+            margin: 6px 0 6px 20px;
+            padding-left: 18px;
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .sub-step:before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* System tags */
+        .system-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin: 8px 0;
+        }
+
+        .tag-aftn {
+            background: #d1ecf1;
+            color: var(--primary);
+            border: 1px solid var(--info);
+        }
+
+        .tag-amhs {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong {
+            color: #c44500;
+            font-weight: 700;
+        }
+
+        .command b {
+            color: #ffcc00;
+            font-weight: 800;
+        }
+
+        .warning strong, .note strong, .info-block strong {
+            color: inherit;
+        }
+        .warning b, .note b, .info-block b {
+            color: #c44500;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 10px; }
+            .aida-header .main-title { font-size: 1.2em; }
+            .sub-step { margin-left: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER exactly as AIDA manual -->
+    <div class="aida-header">
+        <div class="main-title">Création des boîtes aux lettres AFTN &amp; AMHS</div>
+        <div class="sub-info">Procédure de configuration des boîtes aux lettres locales</div>
+    </div>
+
+    <!-- TOC - like AIDA manual -->
+    <div class="toc" id="top">
+        <h3>📋 Table des matières</h3>
+        <ul>
+            <li><a href="#ch1">1. Boîte aux lettres AFTN</a></li>
+            <li><a href="#ch2">2. Boîte aux lettres AMHS</a></li>
+        </ul>
+    </div>
+
+    <!-- CHAPITRE 1 - AFTN -->
+    <div class="chapter" id="ch1">
+        <h2>1. Boîte aux lettres AFTN</h2>
+
+        <div class="system-tag tag-aftn">AFTN</div>
+
+        <div class="procedure">
+            <h4>Création d'une boîte aux lettres AFTN</h4>
+            <div class="step">Travailler dans <span class="highlight">Offline Parameters</span></div>
+            <div class="step">LA Table (Offline)</div>
+            <div class="step">Add</div>
+            <div class="step">Select <span class="highlight">MAILBOX</span></div>
+            <div class="step">Message Type = <span class="highlight">AFTN</span></div>
+            <div class="step">Select ---OK</div>
+            <div class="step">Remplir <span class="highlight">LA NAME</span></div>
+            <div class="step">Remplir <span class="highlight">MAILBOX NAME</span></div>
+            <div class="step">Remplir <span class="highlight">AFTN ADDRESS</span></div>
+            <div class="step">Save</div>
+            <div class="step">Release offline set</div>
+            <div class="step">Activate Offline Set</div>
+            <div class="step">Transfer to Online Parameters</div>
+        </div>
+
+        <div class="procedure">
+            <h4>Ajout des tables de routage</h4>
+            <div class="step">Ajouter une entrée dans la table <span class="highlight">AFTN Routing Indicator</span></div>
+            <div class="sub-step">Default LA = LA de la boîte aux lettres AFTN créée</div>
+            <div class="step">Ajouter une entrée dans la table <span class="highlight">X400 Routing</span></div>
+            <div class="sub-step">Destination LA = <span class="highlight">X400_MTCU</span></div>
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <!-- CHAPITRE 2 - AMHS -->
+    <div class="chapter" id="ch2">
+        <h2>2. Boîte aux lettres AMHS</h2>
+
+        <div class="system-tag tag-amhs">AMHS</div>
+
+        <div class="note">
+            <strong>PRÉ-REQUIS :</strong> Créer d'abord un utilisateur local.
+        </div>
+
+        <h3>A. Créer un utilisateur local</h3>
+
+        <div class="procedure">
+            <h4>Étapes</h4>
+            <div class="step">Offline P. >> X400 >> x400 Local User Table Add</div>
+            <div class="step">Configurer les paramètres :</div>
+            <div class="sub-step">Address Scheme = <span class="highlight">CAAS</span></div>
+            <div class="sub-step">Name = assigner un nom de boîte aux lettres</div>
+            <div class="sub-step">PRMD = <span class="highlight">GM</span></div>
+            <div class="sub-step">Org Unit = <span class="highlight">GMMM</span></div>
+            <div class="sub-step">Org Unit 1 = <span class="highlight">GMMM</span></div>
+            <div class="sub-step">CN = Adresse AMHS</div>
+            <div class="step">Save</div>
+        </div>
+
+        <h3>B. Créer la LA de la boîte aux lettres</h3>
+
+        <div class="procedure">
+            <h4>Étapes</h4>
+            <div class="step">Offline Parameters</div>
+            <div class="step">LA Table</div>
+            <div class="step">Add</div>
+            <div class="step">Select <span class="highlight">MAILBOX</span></div>
+            <div class="step">Message Type = <span class="highlight">AMHS</span></div>
+            <div class="step">Select ---OK</div>
+            <div class="step">Remplir <span class="highlight">LA NAME</span></div>
+            <div class="step">Remplir <span class="highlight">MAILBOX NAME</span></div>
+            <div class="step">AMHS Local User - (PRÉ-REQUIS)</div>
+            <div class="step">Save</div>
+        </div>
+
+        <div class="note">
+            <strong>Note :</strong> Pas besoin d'ajouter de routage pour le côté X400.
+        </div>
+
+        <div class="procedure">
+            <h4>Ajout de la table de routage AFTN</h4>
+            <div class="step">Ajouter une entrée dans la table <span class="highlight">AFTN Routing</span></div>
+            <div class="sub-step">Default LA = <span class="highlight">AFTN_MTCU</span></div>
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <footer>
+        <p><b>AIDA-NG Administrator Manual</b> · Création boîtes aux lettres AFTN &amp; AMHS · © FREQUENTIS COMSOFT 2021 | V1.0</p>
+    </footer>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => window.scrollTo(0, 0), 80);
+    });
+</script>
+
+</body>
+</html>

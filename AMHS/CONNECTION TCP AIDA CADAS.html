@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Connexion AFTN AIDA-NG à CADAS-ATS · AIDA-NG style</title>
+    <style>
+        /* === EXACT AIDA-NG MANUAL STYLE === */
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        /* HEADER — exactly as AIDA manual */
+        .aida-header {
+            text-align: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .aida-header .main-title {
+            color: var(--primary);
+            font-size: 1.3em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .aida-header .sub-info {
+            margin-top: 4px;
+            font-size: 1.0em;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* TOC — exact style */
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            margin: 2px 0;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .toc a:active {
+            background-color: rgba(0, 86, 179, 0.15);
+        }
+
+        /* CHAPTER & headings */
+        .chapter {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        /* PROCEDURE block */
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        /* COMMAND — single line, horizontal scroll, exactly as AIDA */
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar {
+            height: 5px;
+        }
+        .command::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        .command::-webkit-scrollbar-thumb {
+            background: #ff9900;
+            border-radius: 4px;
+        }
+
+        /* NOTE / WARNING / INFO — exact AIDA blocks */
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info-block {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        /* System tags */
+        .system-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin: 8px 0;
+        }
+
+        .tag-cadas {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .tag-aida {
+            background: #d1ecf1;
+            color: var(--primary);
+            border: 1px solid var(--info);
+        }
+
+        /* Section dividers */
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, var(--success), var(--info));
+            margin: 20px 0;
+            border-radius: 1px;
+        }
+
+        /* Sub-step */
+        .sub-step {
+            margin: 6px 0 6px 20px;
+            padding-left: 18px;
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .sub-step:before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* CADAS section */
+        .cadas-section {
+            background: #d4edda;
+            border-left: 5px solid var(--success);
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .cadas-section h3 {
+            color: #155724;
+            border-bottom-color: var(--success);
+        }
+
+        .cadas-section .step {
+            color: var(--dark);
+        }
+
+        .cadas-section .step-inner:before {
+            color: var(--success);
+        }
+
+        /* AIDA section */
+        .aida-section {
+            background: #d1ecf1;
+            border-left: 5px solid var(--info);
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .aida-section h3 {
+            color: var(--primary);
+            border-bottom-color: var(--info);
+        }
+
+        .step-inner {
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .step-inner:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary);
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .matching-note {
+            background: #d4edda;
+            border-left: 5px solid var(--success);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong {
+            color: #c44500;
+            font-weight: 700;
+        }
+
+        .command b {
+            color: #ffcc00;
+            font-weight: 800;
+        }
+
+        .warning strong, .note strong, .info-block strong {
+            color: inherit;
+        }
+        .warning b, .note b, .info-block b {
+            color: #c44500;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 10px; }
+            .aida-header .main-title { font-size: 1.2em; }
+            .sub-step { margin-left: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER exactly as AIDA manual -->
+    <div class="aida-header">
+        <div class="main-title">Boîte aux lettres AFTN et connexion à CADAS-ATS</div>
+        <div class="sub-info">Configuration de la liaison TCP</div>
+    </div>
+
+    <!-- TOC - like AIDA manual -->
+    <div class="toc" id="top">
+        <h3>📋 Table des matières</h3>
+        <ul>
+            <li><a href="#ch1">1. Configuration CADAS-ATS</a></li>
+            <li><a href="#ch2">2. Configuration AIDA-NG</a></li>
+            <li><a href="#ch3">3. Points de correspondance</a></li>
+        </ul>
+    </div>
+
+    <div class="matching-note">
+        <strong>Important :</strong> La configuration doit correspondre sur les deux systèmes - CADAS-ATS et AIDA-NG.
+    </div>
+
+    <!-- CHAPITRE 1 - CADAS-ATS -->
+    <div class="chapter" id="ch1">
+        <h2>1. Configuration CADAS-ATS</h2>
+
+        <div class="system-tag tag-cadas">CADAS-ATS</div>
+
+        <div class="cadas-section">
+            <h3>a) Configuration de la connexion</h3>
+
+            <div class="step">Parameter >> System Parameters >> Connection > AFTN</div>
+
+            <div class="step">Protocol version = V1 ou V2</div>
+            <div class="sub-step">Doit correspondre à la version du protocole MEP Frame Indicator de AIDA-NG</div>
+
+            <div class="step">Switch IP = Adresse IP opérationnelle de AIDA-NG</div>
+
+            <div class="step">Switch Port = Utiliser <span class="highlight">2420</span> par défaut</div>
+            <div class="sub-step">Un port différent peut être attribué mais doit correspondre à celui de AIDA-NG</div>
+
+            <div class="step">Outgoing Circuit ID</div>
+            <div class="sub-step">Doit correspondre aux paramètres AFTN de LA Legacy TCP de AIDA-NG</div>
+        </div>
+
+        <div class="cadas-section">
+            <h3>b) Configuration de la boîte aux lettres</h3>
+
+            <div class="step">Parameter</div>
+            <div class="step">Mailboxes</div>
+            <div class="step">Add</div>
+            <div class="step">Group select</div>
+            <div class="step">Assigner un nom - Adresse AFTN de 8 lettres</div>
+            <div class="step">Décocher ENABLE AMHS</div>
+            <div class="step">Store and Close</div>
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CHAPITRE 2 - AIDA-NG -->
+    <div class="chapter" id="ch2">
+        <h2>2. Configuration AIDA-NG</h2>
+
+        <div class="system-tag tag-aida">AIDA-NG</div>
+
+        <div class="aida-section">
+            <h3>a) Création de LA Legacy TCP</h3>
+
+            <div class="step">LA table</div>
+            <div class="step">Add - Legacy TCP LA type</div>
+            <div class="step">Remplir le nom de LA</div>
+        </div>
+
+        <div class="aida-section">
+            <h3>b) Paramètres AFTN</h3>
+
+            <div class="step">Circuit ID value</div>
+            <div class="sub-step">Copier depuis la configuration système CADAS si disponible</div>
+            <div class="sub-step">Si non disponible, correspondre avec CADAS étape 5 (Outgoing Circuit ID)</div>
+
+            <div class="step">CSN length</div>
+            <div class="sub-step">Obtenir depuis la configuration système CADAS-ATS si disponible</div>
+            <div class="sub-step">Si non disponible, la valeur recommandée est <span class="highlight">4</span></div>
+        </div>
+
+        <div class="aida-section">
+            <h3>c) Connexion primaire</h3>
+
+            <div class="step">TCP Listen Port</div>
+            <div class="sub-step">Obtenir depuis CADAS-ATS, par défaut <span class="highlight">2420</span></div>
+
+            <div class="step">Select MEP from Frame Indicator</div>
+            <div class="sub-step">Correspondre la version avec CADAS-ATS étape 2 (Protocol version)</div>
+        </div>
+
+        <div class="aida-section">
+            <h3>d) Étapes finales</h3>
+
+            <div class="step">Enabled</div>
+            <div class="step">Save</div>
+        </div>
+
+        <div class="warning">
+            <strong>Important :</strong> N'oubliez pas d'ajouter les tables de routage AFTN et X400.
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <!-- CHAPITRE 3 - Points de correspondance -->
+    <div class="chapter" id="ch3">
+        <h2>3. Points de correspondance</h2>
+
+        <div class="note">
+            <strong>Points clés à faire correspondre :</strong>
+            <div class="sub-step" style="margin-left:0;">1. Version du protocole / Frame Indicator</div>
+            <div class="sub-step" style="margin-left:0;">2. Numéros de ports (par défaut 2420)</div>
+            <div class="sub-step" style="margin-left:0;">3. Valeurs Circuit ID</div>
+            <div class="sub-step" style="margin-left:0;">4. Adresses IP</div>
+        </div>
+
+        <div class="info-block">
+            <strong>Vérification :</strong> Après configuration, tester la connectivité entre les deux systèmes et vérifier l'échange de messages AFTN.
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <footer>
+        <p><b>AIDA-NG Administrator Manual</b> · Connexion AFTN AIDA-NG à CADAS-ATS · © FREQUENTIS COMSOFT 2021 | V1.0</p>
+    </footer>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => window.scrollTo(0, 0), 80);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Network Devices Administrative Procedures</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar { height: 5px; }
+        .command::-webkit-scrollbar-track { background: #2d3748; border-radius: 4px; }
+        .command::-webkit-scrollbar-thumb { background: #ff9900; border-radius: 4px; }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        .toc ul { list-style-type: none; padding: 0; margin: 0; }
+        .toc li { margin: 2px 0; }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+        }
+
+        .toc a:active { background-color: rgba(0, 86, 179, 0.15); }
+
+        .chapter { margin-bottom: 28px; }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong { color: #c44500; font-weight: 700; }
+        .command b { color: #ffcc00; font-weight: 800; }
+        .warning strong, .note strong, .info strong { color: inherit; }
+        .warning b, .note b, .info b { color: #c44500; }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .command { -webkit-font-smoothing: antialiased; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER - inline styles for Android WebView compatibility -->
+        <div style="text-align:center; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid #0056b3;">
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">Network Devices</div>
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">Administrative Procedures</div>
+        </div>
+
+        <div class="toc" id="top">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#ch1">1. Prerequisites</a></li>
+                <li><a href="#ch2">2. Configuration Replacement</a></li>
+                <li><a href="#ch3">3. Firmware Replacement</a></li>
+                <li><a href="#ch4">4. Configuration / Firmware Backup</a></li>
+                <li><a href="#ch5">5. Quick Configuration Restoration</a></li>
+                <li><a href="#ch6">6. Terminal Configuration</a></li>
+                <li><a href="#ch7">7. Reset to Factory Default</a></li>
+                <li><a href="#ch8">8. Password Recovery</a></li>
+                <li><a href="#ch9">9. License Management</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 1 -->
+        <div class="chapter" id="ch1">
+            <h2>1. Prerequisites</h2>
+
+            <div class="warning">
+                <strong>Important:</strong> Spare part device must <b>not be connected</b> to the system during installation and configuration!
+            </div>
+
+            <div class="procedure">
+                <h4>Required Equipment</h4>
+                <div class="step">Terminal with Ethernet port and SSH/SCP software</div>
+                <div class="step">Cisco serial console cable</div>
+                <div class="step">USB-to-serial adapter</div>
+                <div class="step">USB flash drive (for some procedures)</div>
+                <div class="step">Configuration files and firmware from Kickstart CD</div>
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> Use only <b>malware-free</b> USB sticks from trusted sources. Designate specific USB stick for FCO use only.
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="chapter" id="ch2">
+            <h2>2. Configuration Replacement</h2>
+
+            <h3>2.1 Cisco Switch Replacement</h3>
+
+            <div class="procedure">
+                <h4>Initial Switch Configuration</h4>
+                <div class="step">Connect switch and terminal via serial console cable</div>
+                <div class="step">Establish serial connection using minicom</div>
+                <div class="step">Enter privileged mode:
+                    <div class="command">Switch> enable</div>
+                </div>
+                <div class="step">Enter global config:
+                    <div class="command">Switch# configure terminal</div>
+                </div>
+                <div class="step">Configure hostname:
+                    <div class="command">Switch(config)# hostname SPARE</div>
+                </div>
+                <div class="step">Configure domain:
+                    <div class="command">SPARE(config)# ip domain-name test</div>
+                </div>
+                <div class="step">Set VTP mode:
+                    <div class="command">SPARE(config)# vtp mode transparent</div>
+                </div>
+                <div class="step">Set VTP domain:
+                    <div class="command">SPARE(config)# vtp domain comsoft</div>
+                </div>
+                <div class="step">Generate RSA key:
+                    <div class="command">SPARE(config)# crypto key generate rsa general-keys modulus 1024</div>
+                </div>
+                <div class="step">Enable SCP:
+                    <div class="command">SPARE(config)# username test privilege 15 secret test</div>
+                </div>
+                <div class="step">Configure VLAN interface:
+                    <div class="command">SPARE(config)# interface vlan 1</div>
+                </div>
+                <div class="step">Set IP address:
+                    <div class="command">SPARE(config-if)# ip address 10.0.0.1 255.0.0.0</div>
+                </div>
+                <div class="step">Enable interface:
+                    <div class="command">SPARE(config-if)# no shutdown</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">SPARE# write</div>
+                </div>
+            </div>
+
+            <h3>2.2 Cisco Router Replacement</h3>
+
+            <div class="procedure">
+                <h4>Initial Router Configuration</h4>
+                <div class="step">Connect router and terminal via serial console cable</div>
+                <div class="step">Establish serial connection using minicom</div>
+                <div class="step">Enter privileged mode:
+                    <div class="command">Router> enable</div>
+                </div>
+                <div class="step">Enter global config:
+                    <div class="command">Router# configure terminal</div>
+                </div>
+                <div class="step">Configure hostname:
+                    <div class="command">Router(config)# hostname SPARE</div>
+                </div>
+                <div class="step">Configure domain:
+                    <div class="command">SPARE(config)# ip domain-name test</div>
+                </div>
+                <div class="step">Set VTP mode:
+                    <div class="command">SPARE(config)# vtp mode transparent</div>
+                </div>
+                <div class="step">Set VTP domain:
+                    <div class="command">SPARE(config)# vtp domain comsoft</div>
+                </div>
+                <div class="step">Generate RSA key:
+                    <div class="command">SPARE(config)# crypto key generate rsa general-keys modulus 1024</div>
+                </div>
+                <div class="step">Enable SCP:
+                    <div class="command">SPARE(config)# username test privilege 15 secret test</div>
+                </div>
+                <div class="step">Configure interface:
+                    <div class="command">SPARE(config)# interface fa 0/0</div>
+                </div>
+                <div class="step">Set IP address:
+                    <div class="command">SPARE(config-if)# ip address 10.0.0.1 255.0.0.0</div>
+                </div>
+                <div class="step">Enable interface:
+                    <div class="command">SPARE(config-if)# no shutdown</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">SPARE# write</div>
+                </div>
+            </div>
+
+            <h3>2.3 Cisco ASA Replacement</h3>
+
+            <div class="procedure">
+                <h4>ASA Failover Configuration</h4>
+                <div class="step">Copy firewall config from Kickstart CD to terminal</div>
+                <div class="step">Open config file with vi or gedit</div>
+                <div class="step">Find line:
+                    <div class="command">failover lan unit primary</div>
+                    or
+                    <div class="command">failover lan unit secondary</div>
+                </div>
+                <div class="step">Modify line according to firewall being restored</div>
+                <div class="step">Save modified configuration file</div>
+            </div>
+
+            <div class="procedure">
+                <h4>ASA Configuration Restoration</h4>
+                <div class="step">Connect ASA and terminal via serial console cable</div>
+                <div class="step">Establish serial connection using minicom</div>
+                <div class="step">Enter privileged mode:
+                    <div class="command">ciscoasa> enable</div>
+                </div>
+                <div class="step">Enter global config:
+                    <div class="command">ciscoasa# configure terminal</div>
+                </div>
+                <div class="step">Configure hostname:
+                    <div class="command">ciscoasa(config)# hostname SPARE</div>
+                </div>
+                <div class="step">Generate RSA key:
+                    <div class="command">SPARE(config)# crypto key generate rsa modulus 1024</div>
+                </div>
+                <div class="step">Enable SSH/SCP:
+                    <div class="command">SPARE(config)# username test password test privilege 15</div>
+                </div>
+                <div class="step">Configure SSH access:
+                    <div class="command">SPARE(config)# ssh 192.168.1.0 255.255.255.0 management</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">SPARE# write</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter" id="ch3">
+            <h2>3. Firmware Replacement</h2>
+
+            <h3>3.1 Cisco Switch Firmware</h3>
+
+            <div class="procedure">
+                <h4>Switch Firmware Update</h4>
+                <div class="step">Display flash contents:
+                    <div class="command">Switch# show flash:</div>
+                </div>
+                <div class="step">Delete old firmware:
+                    <div class="command">Switch# delete flash:/&lt;filename&gt;</div>
+                </div>
+                <div class="step">Copy new firmware via SCP:
+                    <div class="command">scp ./&lt;filename&gt; username@&lt;ip-address&gt;:&lt;filename&gt;</div>
+                </div>
+                <div class="step">Set boot system:
+                    <div class="command">Switch(config)# boot system flash:/&lt;filename&gt;</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">Switch# write</div>
+                </div>
+                <div class="step">Reload:
+                    <div class="command">Switch# reload</div>
+                </div>
+            </div>
+
+            <h3>3.2 Cisco Router Firmware</h3>
+
+            <div class="procedure">
+                <h4>Router Firmware Update</h4>
+                <div class="step">Display flash contents:
+                    <div class="command">Router# show flash:</div>
+                </div>
+                <div class="step">Delete old firmware:
+                    <div class="command">Router# delete flash:/&lt;filename&gt;</div>
+                </div>
+                <div class="step">Copy new firmware via SCP:
+                    <div class="command">scp ./&lt;filename&gt; username@&lt;ip-address&gt;:&lt;filename&gt;</div>
+                </div>
+                <div class="step">Set boot system:
+                    <div class="command">Router(config)# boot system flash:/&lt;filename&gt;</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">Router# write</div>
+                </div>
+                <div class="step">Reload:
+                    <div class="command">Router# reload</div>
+                </div>
+            </div>
+
+            <h3>3.3 Cisco ASA Firmware / ASDM</h3>
+
+            <div class="procedure">
+                <h4>ASA Firmware Update</h4>
+                <div class="step">Display flash contents:
+                    <div class="command">ASA# show flash:</div>
+                </div>
+                <div class="step">Delete old firmware:
+                    <div class="command">ASA# delete disk0:/asa841-k8.bin</div>
+                </div>
+                <div class="step">Delete old ASDM:
+                    <div class="command">ASA# delete disk0:/asdm-721.bin</div>
+                </div>
+                <div class="step">Copy new firmware via SCP:
+                    <div class="command">scp ./&lt;filename&gt; username@&lt;ip-address&gt;:&lt;filename&gt;</div>
+                </div>
+                <div class="step">Set boot system:
+                    <div class="command">ASA(config)# boot system disk0:/&lt;filename&gt;</div>
+                </div>
+                <div class="step">Set ASDM image:
+                    <div class="command">ASA(config)# asdm image disk0:/&lt;filename&gt;</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">ASA# write</div>
+                </div>
+                <div class="step">Reload:
+                    <div class="command">ASA# reload</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter" id="ch4">
+            <h2>4. Configuration / Firmware Backup</h2>
+
+            <h3>4.1 Backup via USB</h3>
+
+            <div class="procedure">
+                <h4>USB Backup Procedure</h4>
+                <div class="step">Connect to device via SSH:
+                    <div class="command">ssh username@&lt;ip-address&gt;</div>
+                </div>
+                <div class="step">Insert USB flash drive</div>
+                <div class="step">Save configuration:
+                    <div class="command">hostname# write</div>
+                </div>
+                <div class="step">Copy to USB:
+                    <div class="command">hostname# copy startup-config usbflash0:</div>
+                </div>
+                <div class="step">Enter destination filename when prompted</div>
+            </div>
+
+            <h3>4.2 Backup via SCP</h3>
+
+            <div class="procedure">
+                <h4>SCP Backup Procedure</h4>
+                <div class="step">Connect to device via SSH:
+                    <div class="command">ssh username@&lt;ip-address&gt;</div>
+                </div>
+                <div class="step">Save configuration:
+                    <div class="command">hostname# write</div>
+                </div>
+                <div class="step">For ASA — copy to flash:
+                    <div class="command">hostname# copy &lt;filename&gt; flash:/&lt;backup_filename&gt;</div>
+                </div>
+                <div class="step">Log out of device</div>
+                <div class="step">Copy file to terminal:
+                    <div class="command">scp username@&lt;ip-address&gt;:&lt;filename&gt; ./&lt;backup_filename&gt;</div>
+                </div>
+                <div class="step">Verify backup file:
+                    <div class="command">less ~/&lt;backup_filename&gt;</div>
+                </div>
+                <div class="step">Copy to secure medium and delete from terminal</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter" id="ch5">
+            <h2>5. Quick Configuration Restoration</h2>
+
+            <h3>5.1 Restoration via USB</h3>
+
+            <div class="procedure">
+                <h4>USB Restoration</h4>
+                <div class="step">Connect to device via SSH:
+                    <div class="command">ssh username@&lt;ip-address&gt;</div>
+                </div>
+                <div class="step">Insert USB flash drive</div>
+                <div class="step">For switch/router:
+                    <div class="command">hostname# copy usbflash0:&lt;filename&gt; startup-config</div>
+                </div>
+                <div class="step">For ASA — copy to flash then to startup:
+                    <div class="command">hostname# copy disk1:&lt;filename&gt; flash:</div>
+                    <div class="command">hostname# copy flash:&lt;filename&gt; startup-config</div>
+                </div>
+                <div class="step">Reload device:
+                    <div class="command">hostname# reload</div>
+                </div>
+                <div class="step">When asked to save configuration, answer <b>no</b></div>
+                <div class="step">Confirm reload:
+                    <div class="command">yes</div>
+                </div>
+            </div>
+
+            <h3>5.2 Restoration via SCP</h3>
+
+            <div class="procedure">
+                <h4>SCP Restoration</h4>
+                <div class="step">Copy config file to terminal</div>
+                <div class="step">For switch/router:
+                    <div class="command">scp ./&lt;filename&gt; username@&lt;ip-address&gt;:startup-config</div>
+                </div>
+                <div class="step">For ASA:
+                    <div class="command">scp ./&lt;filename&gt; username@&lt;ip-address&gt;:</div>
+                </div>
+                <div class="step">Connect via SSH:
+                    <div class="command">ssh username@&lt;ip-address&gt;</div>
+                </div>
+                <div class="step">For ASA — copy to startup:
+                    <div class="command">hostname# copy disk0:/&lt;filename&gt; startup-config</div>
+                </div>
+                <div class="step">Reload device:
+                    <div class="command">hostname# reload</div>
+                </div>
+                <div class="step">When asked to save configuration, answer <b>no</b></div>
+                <div class="step">Confirm reload:
+                    <div class="command">yes</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter" id="ch6">
+            <h2>6. Terminal Configuration</h2>
+
+            <h3>6.1 Serial Connections</h3>
+
+            <div class="procedure">
+                <h4>Minicom Configuration</h4>
+                <div class="step">Log in as root</div>
+                <div class="step">Start minicom setup:
+                    <div class="command">minicom -s</div>
+                </div>
+                <div class="step">Select <b>Serial port setup</b></div>
+                <div class="step">Set port:
+                    <div class="command">/dev/&lt;portname&gt;</div>
+                    (ttyS0/ttyS1 or ttyUSB0/ttyUSB1)
+                </div>
+                <div class="step">Set speed to <b>9600</b> and mode to <b>8N1</b></div>
+                <div class="step">Ensure flow control items <b>F</b> and <b>G</b> are set to <b>NO</b></div>
+                <div class="step">Save setup as <b>NETWORK</b></div>
+                <div class="step">Exit minicom:
+                    <div class="command">CTRL+A, X</div>
+                </div>
+                <div class="step">Start with saved config:
+                    <div class="command">minicom NETWORK</div>
+                </div>
+            </div>
+
+            <h3>6.2 IP Address Configuration</h3>
+
+            <div class="procedure">
+                <h4>Temporary IP Setup</h4>
+                <div class="step">Connect terminal Ethernet port to device</div>
+                <div class="step">Verify green LEDs on both ports</div>
+                <div class="step">For bonding device (switch/router):
+                    <div class="command">ifconfig bond0 10.0.0.2 netmask 255.0.0.0</div>
+                </div>
+                <div class="step">For single device (switch/router):
+                    <div class="command">ifconfig eth0 10.0.0.2 netmask 255.0.0.0</div>
+                </div>
+                <div class="step">For ASA: use <b>192.168.1.2/24</b> instead</div>
+                <div class="step">Test connectivity:
+                    <div class="command">ping 10.0.0.1</div>
+                    or
+                    <div class="command">ping 192.168.1.1</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="chapter" id="ch7">
+            <h2>7. Reset to Factory Default</h2>
+
+            <h3>7.1 Cisco Switch Reset</h3>
+
+            <div class="procedure">
+                <h4>Switch Factory Reset</h4>
+                <div class="step">Ensure no devices connected to switch</div>
+                <div class="step">Connect power cord and wait for POST completion</div>
+                <div class="step">For Catalyst 3650/3850 with IOS XE 3.6.0E+:</div>
+                <div class="step">Erase config:
+                    <div class="command">&lt;hostname&gt;# write erase</div>
+                </div>
+                <div class="step">Delete VLAN database:
+                    <div class="command">&lt;hostname&gt;# delete flash:vlan.dat</div>
+                </div>
+                <div class="step">Reload:
+                    <div class="command">&lt;hostname&gt;# reload</div>
+                </div>
+                <div class="step">Answer <b>no</b> to save configuration</div>
+                <div class="step">For other models: Press and hold <b>Mode</b> button during boot</div>
+            </div>
+
+            <h3>7.2 Cisco Router Reset</h3>
+
+            <div class="procedure">
+                <h4>Router Factory Reset</h4>
+                <div class="step">Connect via serial or SSH</div>
+                <div class="step">Enter privileged mode:
+                    <div class="command">Router> enable</div>
+                </div>
+                <div class="step">Enter global config:
+                    <div class="command">Router# configure terminal</div>
+                </div>
+                <div class="step">Set config register:
+                    <div class="command">Router(config)# config-register 0x2102</div>
+                </div>
+                <div class="step">Erase startup config:
+                    <div class="command">Router# write erase</div>
+                </div>
+                <div class="step">Reload:
+                    <div class="command">Router# reload</div>
+                </div>
+                <div class="step">Answer <b>no</b> to save configuration</div>
+                <div class="step">Confirm reload:
+                    <div class="command">yes</div>
+                </div>
+            </div>
+
+            <h3>7.3 Cisco ASA Reset</h3>
+
+            <div class="procedure">
+                <h4>ASA Factory Reset</h4>
+                <div class="step">Connect via serial or SSH</div>
+                <div class="step">Enter privileged mode:
+                    <div class="command">ASA> enable</div>
+                </div>
+                <div class="step">Enter global config:
+                    <div class="command">ASA# configure terminal</div>
+                </div>
+                <div class="step">Reset to factory:
+                    <div class="command">ASA(config)# configure factory-default</div>
+                </div>
+                <div class="step">Reload:
+                    <div class="command">ASA(config)# reload</div>
+                </div>
+                <div class="step">Confirm save:
+                    <div class="command">Y</div>
+                </div>
+                <div class="step">Confirm reload</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 8 -->
+        <div class="chapter" id="ch8">
+            <h2>8. Password Recovery</h2>
+
+            <h3>8.1 Cisco Switch Password Recovery</h3>
+
+            <div class="procedure">
+                <h4>Switch Password Reset</h4>
+                <div class="step">Connect via serial console</div>
+                <div class="step">Power off switch</div>
+                <div class="step">Power on and press <b>Mode</b> button within <b>15 seconds</b></div>
+                <div class="step">Initialize flash:
+                    <div class="command">switch: flash_init</div>
+                </div>
+                <div class="step">For Catalyst 3650/3850:
+                    <div class="command">switch: SWITCH_IGNORE_STARTUP_CFG=1</div>
+                </div>
+                <div class="step">Boot switch:
+                    <div class="command">switch: boot flash:packages.conf</div>
+                </div>
+                <div class="step">Copy startup to running config</div>
+                <div class="step">Reset passwords in configuration</div>
+                <div class="step">Save configuration and reload</div>
+            </div>
+
+            <h3>8.2 Cisco Router Password Recovery</h3>
+
+            <div class="procedure">
+                <h4>Router Password Reset</h4>
+                <div class="step">Connect via serial console</div>
+                <div class="step">Power off router</div>
+                <div class="step">Power on and press break key within <b>60 seconds</b></div>
+                <div class="step">Set config register:
+                    <div class="command">rommon 1> confreg 0x2142</div>
+                </div>
+                <div class="step">Reboot:
+                    <div class="command">rommon 2> reset</div>
+                </div>
+                <div class="step">Skip initial setup:
+                    <div class="command">Ctrl+C</div>
+                </div>
+                <div class="step">Copy startup to running config</div>
+                <div class="step">Reset passwords in configuration</div>
+                <div class="step">Set config register back:
+                    <div class="command">config-register 0x2102</div>
+                </div>
+                <div class="step">Save configuration</div>
+            </div>
+
+            <h3>8.3 Cisco ASA Password Recovery</h3>
+
+            <div class="procedure">
+                <h4>ASA Password Reset</h4>
+                <div class="step">Connect via serial console</div>
+                <div class="step">Power off ASA</div>
+                <div class="step">Power on and press <b>Esc</b> key for ROMMON</div>
+                <div class="step">Set config register:
+                    <div class="command">rommon #1> confreg 0x41</div>
+                </div>
+                <div class="step">Reboot:
+                    <div class="command">rommon #2> boot</div>
+                </div>
+                <div class="step">Copy startup to running config</div>
+                <div class="step">Reset passwords in configuration</div>
+                <div class="step">Set config register back:
+                    <div class="command">config-register 0x1</div>
+                </div>
+                <div class="step">Save configuration</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 9 -->
+        <div class="chapter" id="ch9">
+            <h2>9. License Management</h2>
+
+            <h3>9.1 Cisco ASA License</h3>
+
+            <div class="procedure">
+                <h4>ASA License Activation</h4>
+                <div class="step">Enter activation key:
+                    <div class="command">hostname# activation-key &lt;key&gt;</div>
+                </div>
+                <div class="step">Key format: <b>five-element hexadecimal string</b> with spaces</div>
+                <div class="step">For permanent licenses, reload ASA:
+                    <div class="command">hostname# reload</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <footer>
+            <p><b>Network Devices Maintenance Manual</b> | © FREQUENTIS COMSOFT 2021 | V1.0</p>
+            <p>FREQUENTIS COMSOFT GmbH | Wachhausstr. 5a, 76227 Karlsruhe, Germany</p>
+        </footer>
+    </div>
+</body>
+</html>

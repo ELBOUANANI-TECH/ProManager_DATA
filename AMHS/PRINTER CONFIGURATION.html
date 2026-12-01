@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Configuration Imprimante · AIDA-NG style</title>
+    <style>
+        /* === EXACT AIDA-NG MANUAL STYLE === */
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        /* HEADER — exactly as AIDA manual */
+        .aida-header {
+            text-align: center;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .aida-header .main-title {
+            color: var(--primary);
+            font-size: 1.3em;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .aida-header .sub-info {
+            margin-top: 4px;
+            font-size: 1.0em;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* TOC — exact style */
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            margin: 2px 0;
+        }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .toc a:active {
+            background-color: rgba(0, 86, 179, 0.15);
+        }
+
+        /* CHAPTER & headings */
+        .chapter {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        /* PROCEDURE block */
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        /* COMMAND — single line, horizontal scroll, exactly as AIDA */
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar {
+            height: 5px;
+        }
+        .command::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        .command::-webkit-scrollbar-thumb {
+            background: #ff9900;
+            border-radius: 4px;
+        }
+
+        /* NOTE / WARNING / INFO — exact AIDA blocks */
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info-block {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        /* URL display */
+        .url-display {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #17a2b8;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .url-display::-webkit-scrollbar {
+            height: 5px;
+        }
+        .url-display::-webkit-scrollbar-track {
+            background: #2d3748;
+            border-radius: 4px;
+        }
+        .url-display::-webkit-scrollbar-thumb {
+            background: #17a2b8;
+            border-radius: 4px;
+        }
+
+        /* Sub-step */
+        .sub-step {
+            margin: 6px 0 6px 20px;
+            padding-left: 18px;
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .sub-step:before {
+            content: "◦";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        /* System tags */
+        .system-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin: 8px 0;
+        }
+
+        .tag-printer {
+            background: #d1ecf1;
+            color: var(--primary);
+            border: 1px solid var(--info);
+        }
+
+        .tag-cups {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong {
+            color: #c44500;
+            font-weight: 700;
+        }
+
+        .command b {
+            color: #ffcc00;
+            font-weight: 800;
+        }
+
+        .warning strong, .note strong, .info-block strong {
+            color: inherit;
+        }
+        .warning b, .note b, .info-block b {
+            color: #c44500;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 10px; }
+            .aida-header .main-title { font-size: 1.2em; }
+            .sub-step { margin-left: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER exactly as AIDA manual -->
+    <div class="aida-header">
+        <div class="main-title">Configuration de l'imprimante locale</div>
+        <div class="sub-info">Procédure d'administration CUPS</div>
+    </div>
+
+    <!-- TOC - like AIDA manual -->
+    <div class="toc" id="top">
+        <h3>📋 Table des matières</h3>
+        <ul>
+            <li><a href="#ch1">1. Accès à l'administration CUPS</a></li>
+            <li><a href="#ch2">2. Gestion de l'imprimante</a></li>
+            <li><a href="#ch3">3. Ajout d'une imprimante</a></li>
+            <li><a href="#ch4">4. Vérification</a></li>
+            <li><a href="#ch5">5. Informations matérielles</a></li>
+        </ul>
+    </div>
+
+    <div class="info-block">
+        <strong>Instruction :</strong> Configurer l'imprimante locale via l'interface web CUPS. Accéder au panneau d'administration et gérer les files d'impression.
+    </div>
+
+    <!-- CHAPITRE 1 -->
+    <div class="chapter" id="ch1">
+        <h2>1. Accès à l'administration CUPS</h2>
+
+        <div class="system-tag tag-cups">CUPS Web Interface</div>
+
+        <div class="procedure">
+            <h4>Accès à l'interface</h4>
+            <div class="step">Ouvrir l'interface web CUPS :</div>
+        </div>
+
+        <div class="url-display">http://localhost:631/printers/Local-Printer</div>
+
+        <div class="step">Mode : <span class="highlight">Administration</span> (menu)</div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <!-- CHAPITRE 2 -->
+    <div class="chapter" id="ch2">
+        <h2>2. Gestion de l'imprimante</h2>
+
+        <div class="system-tag tag-printer">Gestion</div>
+
+        <div class="note"><strong>Important :</strong> Vérifier la connectivité de l'imprimante et l'intégrité du pilote avant de procéder.</div>
+
+        <h3>Identifiants de connexion</h3>
+
+        <div class="procedure">
+            <h4>Login</h4>
+            <div class="step">Utilisateur : <span class="highlight">root</span></div>
+            <div class="step">Mot de passe : <span class="highlight">root</span></div>
+        </div>
+
+        <h3>Étapes de gestion</h3>
+
+        <div class="step">Cliquer sur l'imprimante affichée (Local printer)</div>
+        <div class="step">Accéder aux options de maintenance</div>
+        <div class="step">Imprimer une page de test</div>
+        <div class="sub-step">Si elle imprime → le problème est ailleurs, sinon procéder à l'administration</div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <!-- CHAPITRE 3 -->
+    <div class="chapter" id="ch3">
+        <h2>3. Ajout d'une imprimante</h2>
+
+        <div class="note"><strong>Note :</strong> Si l'imprimante ne répond pas, supprimer et réajouter en utilisant la procédure ci-dessous.</div>
+
+        <div class="step">Administration (menu) → Delete printer</div>
+        <div class="sub-step">Supprimer l'entrée d'imprimante défectueuse si nécessaire</div>
+
+        <div class="step">Add Printer</div>
+        <div class="sub-step">Ajouter une nouvelle imprimante</div>
+
+        <div class="step">Detected Printers</div>
+        <div class="sub-step">Affiche les imprimantes détectées</div>
+
+        <div class="step">Select Model</div>
+        <div class="sub-step">Sélectionner <span class="highlight">HP Laser Jet Pro M404-M405</span></div>
+
+        <div class="step">Continue</div>
+        <div class="sub-step">Cliquer sur <span class="highlight">Continue</span> (2 fois)</div>
+
+        <div class="step">Select Driver</div>
+        <div class="sub-step">Sélectionner le modèle : <span class="highlight">HP LaserJet Series PCL 4/5 (en)</span></div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <!-- CHAPITRE 4 -->
+    <div class="chapter" id="ch4">
+        <h2>4. Vérification</h2>
+
+        <div class="procedure">
+            <h4>Commandes du service CUPS</h4>
+        </div>
+
+        <div class="command">service cups status</div>
+        <div class="command">service cups stop</div>
+        <div class="command">service cups start</div>
+
+        <div class="warning">
+            <strong>Critique :</strong> Après chaque modification, toujours redémarrer le démon CUPS :
+            <div class="sub-step" style="margin-left:0;">sudo service cups restart</div>
+            <div class="sub-step" style="margin-left:0;">Vérifier les erreurs : sudo tail -f /var/log/cups/error_log</div>
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <!-- CHAPITRE 5 -->
+    <div class="chapter" id="ch5">
+        <h2>5. Informations matérielles</h2>
+
+        <div class="system-tag tag-printer">HP LaserJet Pro M404dw</div>
+
+        <h3>Description</h3>
+        <div class="step">Modèle : <span class="highlight">HP LaserJet Pro M404dw</span></div>
+
+        <h3>Pilote</h3>
+        <div class="step">Nom du pilote : <span class="highlight">HP LaserJet Series PCL 4/5</span></div>
+        <div class="sub-step">Niveaux de gris, impression recto-verso</div>
+
+        <h3>Connexion</h3>
+        <div class="step">URI USB :</div>
+        <div class="command">usb://HP/LaserJet%20Pro%20M404-M405</div>
+
+        <h3>Paramètres par défaut</h3>
+        <div class="step">job-sheets=none, none</div>
+
+        <div class="note">
+            <strong>Résumé de la configuration :</strong>
+            <div class="sub-step" style="margin-left:0;">• Admin CUPS : http://localhost:631 → login root/root</div>
+            <div class="sub-step" style="margin-left:0;">• Imprimante : HP LaserJet Pro M404-M405 → Pilote : HP LaserJet Series PCL 4/5</div>
+            <div class="sub-step" style="margin-left:0;">• URI USB : usb://HP/LaserJet%20Pro%20M404-M405</div>
+        </div>
+        <a class="back-top" href="#top">▲ Haut</a>
+    </div>
+
+    <footer>
+        <p><b>AIDA-NG Administrator Manual</b> · Configuration imprimante locale · © FREQUENTIS COMSOFT 2021 | V1.0</p>
+    </footer>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => window.scrollTo(0, 0), 80);
+
+        // Make commands clickable to copy
+        document.querySelectorAll('.command, .url-display').forEach(cmd => {
+            cmd.addEventListener('click', function() {
+                const text = this.textContent.trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = this.innerHTML;
+                    this.innerHTML = '✅ Copié !';
+                    this.style.borderLeftColor = '#28a745';
+                    setTimeout(() => {
+                        this.innerHTML = original;
+                        this.style.borderLeftColor = this.classList.contains('url-display') ? '#17a2b8' : '#ff9900';
+                    }, 1500);
+                }).catch(() => {
+                    alert('Texte : ' + text);
+                });
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

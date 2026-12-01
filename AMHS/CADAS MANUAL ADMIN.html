@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CADAS-ATS Administrative Procedures</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: pre;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar { height: 5px; }
+        .command::-webkit-scrollbar-track { background: #2d3748; border-radius: 4px; }
+        .command::-webkit-scrollbar-thumb { background: #ff9900; border-radius: 4px; }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        .toc ul { list-style-type: none; padding: 0; margin: 0; }
+        .toc li { margin: 2px 0; }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+        }
+
+        .toc a:active { background-color: rgba(0, 86, 179, 0.15); }
+
+        .chapter { margin-bottom: 28px; }
+
+        .image-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            margin: 12px 0;
+            border-radius: 5px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong { color: #c44500; font-weight: 700; }
+        .command b { color: #ffcc00; font-weight: 800; }
+        .warning strong, .note strong, .info strong { color: inherit; }
+        .warning b, .note b, .info b { color: #c44500; }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .command { -webkit-font-smoothing: antialiased; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER - inline styles for Android WebView compatibility -->
+        <div style="text-align:center; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid #0056b3;">
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">CADAS-ATS</div>
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">Administrative Procedures</div>
+        </div>
+
+        <div class="toc" id="top">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#ch2">2. Start and Stop Subsystems</a></li>
+                <li><a href="#ch3">3. Starting Terminal Applications</a></li>
+                <li><a href="#ch4">4. Change of Software</a></li>
+                <li><a href="#ch5">5. System Status and Diagnosis Tools</a></li>
+                <li><a href="#ch6">6. Database Backup and Restoration</a></li>
+                <li><a href="#ch7">7. Self-Contained Applications</a></li>
+                <li><a href="#ch8">8. Configure Printing</a></li>
+                <li><a href="#ch9">9. Web Page Tailoring</a></li>
+                <li><a href="#ch10">10. AIXM Data Converter</a></li>
+                <li><a href="#ch11">11. Licence File</a></li>
+                <li><a href="#ch12">12. Transfer of Database Data</a></li>
+                <li><a href="#ch13">13. Database Replication</a></li>
+                <li><a href="#ch14">14. Collect Data for Problem Report</a></li>
+                <li><a href="#ch15">15. Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="chapter" id="ch2">
+            <h2>2. Start and Stop Subsystems</h2>
+
+            <h3>2.1 Start and Stop Single Servers</h3>
+
+            <div class="procedure">
+                <h4>Stop Terminal Server</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Stop terminal server:
+                    <div class="command">cadas_service_tomcat stop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start Terminal Server</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Start terminal server:
+                    <div class="command">cadas_service_tomcat start</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Stop Message Handler</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Stop message handler:
+                    <div class="command">cadas_service_msghdl stop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start Message Handler</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Start message handler:
+                    <div class="command">cadas_service_msghdl start</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Stop Replica Server</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Stop replica server:
+                    <div class="command">cadas_service_replica stop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start Replica Server</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Start replica server:
+                    <div class="command">cadas_service_replica start</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Stop Update Server</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Stop update server:
+                    <div class="command">cadas_service_updateserver stop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start Update Server</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Start update server:
+                    <div class="command">cadas_service_updateserver start</div>
+                </div>
+            </div>
+
+            <h3>2.2 Start and Stop All Servers</h3>
+
+            <div class="procedure">
+                <h4>Stop All Terminal Servers</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Stop all terminal servers:
+                    <div class="command">clsync -a tstop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start All Terminal Servers</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Start all terminal servers:
+                    <div class="command">clsync -a tstart</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Stop All Message Handlers</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Stop all message handlers:
+                    <div class="command">clsync -a mstop</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Start All Message Handlers</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Start all message handlers:
+                    <div class="command">clsync -a mstart</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter" id="ch3">
+            <h2>3. Starting Terminal Applications</h2>
+
+            <h3>3.1 Starting Terminal Applications via Browser</h3>
+
+            <div class="procedure">
+                <h4>Register Terminal Application mime-type on Linux</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Create file:
+                    <div class="command">/usr/share/mime/packages/cadas-ats.xml</div>
+                </div>
+                <div class="step">Add content:
+                    <div class="command">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info"&gt;
+&lt;mime-type type="application/x-cadas-ats-terminal"&gt;
+&lt;comment&gt;CADAS-ATS Terminal Applications&lt;/comment&gt;
+&lt;glob pattern="*.cadas"/&gt;
+&lt;/mime-type&gt;
+&lt;/mime-info&gt;</div>
+                </div>
+                <div class="step">Create file:
+                    <div class="command">/usr/share/applications/cadas-ats.desktop</div>
+                </div>
+                <div class="step">Add content:
+                    <div class="command">[Desktop Entry]
+Type=Application
+MimeType=application/x-cadas-ats-terminal
+Name=CADAS-ATS Terminal
+Exec=start_cadas_ats_terminal.sh %u</div>
+                </div>
+                <div class="step">Update mime database:
+                    <div class="command">update-mime-database -n /usr/share/mime</div>
+                </div>
+                <div class="step">Update desktop database:
+                    <div class="command">update-desktop-database</div>
+                </div>
+            </div>
+
+            <h3>3.2 Starting Terminal Applications Manually</h3>
+
+            <div class="procedure">
+                <h4>Start Terminal Application Manually</h4>
+                <div class="step">Use command:
+                    <div class="command">java &lt;additional options&gt; -jar &lt;path to update4j&gt;/update4j.jar --remote &lt;URI to terminal application&gt;</div>
+                </div>
+            </div>
+
+            <div class="info">
+                <strong>Proxy Configuration:</strong> Use <b>-Djava.net.useSystemProxies=true</b> or set proxy host/port directly
+            </div>
+
+            <div class="info">
+                <strong>HTTPS Access:</strong> Use <b>-Djavax.net.ssl.trustStore=&lt;truststore&gt;</b> and <b>-Djavax.net.ssl.trustStorePassword=&lt;password&gt;</b>
+            </div>
+
+            <div class="info">
+                <strong>Client Certificate:</strong> Use <b>-Djavax.net.ssl.keyStore=&lt;keystore&gt;</b> and <b>-Djavax.net.ssl.keyStorePassword=&lt;password&gt;</b>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter" id="ch4">
+            <h2>4. Change of Software</h2>
+
+            <div class="warning">
+                <strong>Important:</strong> <b>Back up entire database</b> before software update! Data migration may prevent rollback to older versions.
+            </div>
+
+            <h3>4.1 Software Update/Rollback in CCMS</h3>
+
+            <div class="procedure">
+                <h4>Update/Rollback Software via CCMS</h4>
+                <div class="step"><b>Back up entire database</b> (refer to Chapter 6)</div>
+                <div class="step">Stop all subsystems on all platforms:
+                    <div class="command">cadas_service_tomcat stop</div>
+                    <div class="command">cadas_service_msghdl stop</div>
+                    <div class="command">cadas_service_replica stop</div>
+                    <div class="command">cadas_service_updateserver stop</div>
+                </div>
+                <div class="step">Import CADAS-ATS software in <b>CCMS</b></div>
+                <div class="step">Select and activate new software version in <b>CCMS configuration</b></div>
+                <div class="step">For rollback only: <b>Restore database</b> on all message handlers and replica servers</div>
+                <div class="step">Reboot all servers:
+                    <div class="command">reboot</div>
+                </div>
+                <div class="step">Verify software version:
+                    <div class="command">cadas_versions</div>
+                </div>
+                <div class="step">Check system status:
+                    <div class="command">cadas_status</div>
+                </div>
+            </div>
+
+            <h3>4.2 Manual Software Update/Rollback</h3>
+
+            <div class="procedure">
+                <h4>Manual Software Update/Rollback</h4>
+                <div class="step"><b>Back up entire database</b></div>
+                <div class="step">Stop all subsystems on all platforms</div>
+                <div class="step">Insert Kickstart/Update CD/DVD</div>
+                <div class="step">Mount CD/DVD:
+                    <div class="command">mount /mnt/cdrom</div>
+                </div>
+                <div class="step">Change to CD directory:
+                    <div class="command">cd /mnt/cdrom/</div>
+                </div>
+                <div class="step">Run installation scripts:
+                    <div class="command">sh install_cadas_server.sh</div>
+                    <div class="command">sh install_cadas_terminal.sh</div>
+                    <div class="command">sh install_cadas_replica.sh</div>
+                </div>
+                <div class="step">Unmount and eject CD/DVD:
+                    <div class="command">cd ; eject cdrom</div>
+                </div>
+                <div class="step">For rollback only: <b>Restore database</b></div>
+                <div class="step">Reboot all servers:
+                    <div class="command">reboot</div>
+                </div>
+                <div class="step">Verify software version:
+                    <div class="command">cadas_versions</div>
+                </div>
+                <div class="step">Check system status:
+                    <div class="command">cadas_status</div>
+                </div>
+            </div>
+
+            <h3>4.3 Message Handler Data Update</h3>
+
+            <div class="procedure">
+                <h4>Update Spare Part Message Handler</h4>
+                <div class="step">Install spare server as per Maintenance Manual</div>
+                <div class="step">Stop message handler on spare server:
+                    <div class="command">cadas_service_msghdl stop</div>
+                </div>
+                <div class="step">Transfer data from update server:
+                    <div class="command">msghdl_getdb &lt;Update Server IP&gt;</div>
+                </div>
+                <div class="step">Start message handler on spare server:
+                    <div class="command">cadas_service_msghdl start</div>
+                </div>
+                <div class="step">Check system status:
+                    <div class="command">cadas_status</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter" id="ch5">
+            <h2>5. System Status and Diagnosis Tools</h2>
+
+            <h3>5.1 Script: cadas_status</h3>
+            <div class="procedure">
+                <h4>Check System Status</h4>
+                <div class="step">Run command:
+                    <div class="command">cadas_status</div>
+                </div>
+            </div>
+
+            <h3>5.2 Script: cadas_health</h3>
+            <div class="procedure">
+                <h4>Check Detailed System Health</h4>
+                <div class="step">Basic health check:
+                    <div class="command">cadas_health</div>
+                </div>
+                <div class="step">Recursive health check:
+                    <div class="command">cadas_health -ir</div>
+                </div>
+                <div class="step">Specific node check:
+                    <div class="command">cadas_health -i 0.0.1</div>
+                </div>
+            </div>
+
+            <h3>5.3 Script: cadas_maint</h3>
+            <div class="procedure">
+                <h4>Create New Admin User</h4>
+                <div class="step">Run command:
+                    <div class="command">cadas_maint --createadmin</div>
+                </div>
+                <div class="step">Login with user <b>CSADMIN</b>, password <b>lqlqlqlq</b></div>
+                <div class="step">Reset administrator password</div>
+                <div class="step">Delete temporary user <b>CSADMIN</b></div>
+            </div>
+
+            <div class="procedure">
+                <h4>Reset Network Configuration</h4>
+                <div class="step">Run command:
+                    <div class="command">cadas_maint --resetnetaccess</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Acknowledge All Messages in Mailbox</h4>
+                <div class="step">Run command:
+                    <div class="command">cadas_maint --acknowledge &lt;Mailbox&gt;</div>
+                </div>
+            </div>
+
+            <h3>5.4 Script: msghdl_diag</h3>
+            <div class="procedure">
+                <h4>Message Handler Diagnostics</h4>
+                <div class="step">List all diagnostic tables:
+                    <div class="command">msghdl_diag</div>
+                </div>
+                <div class="step">Specific table info:
+                    <div class="command">msghdl_diag 01</div>
+                </div>
+                <div class="step">Detailed table entry:
+                    <div class="command">msghdl_diag -x 01 CLOCK</div>
+                </div>
+            </div>
+
+            <h3>5.5 Script: msghdl_truncate</h3>
+            <div class="procedure">
+                <h4>Remove Records with Incorrect Timestamps</h4>
+                <div class="step">Stop all message handlers:
+                    <div class="command">cadas_service_msghdl stop</div>
+                </div>
+                <div class="step">Check system clocks:
+                    <div class="command">date</div>
+                </div>
+                <div class="step">Truncate database:
+                    <div class="command">msghdl_truncate &lt;option&gt;</div>
+                </div>
+                <div class="step">Start all message handlers:
+                    <div class="command">cadas_service_msghdl start</div>
+                </div>
+                <div class="step">Monitor diagnostics:
+                    <div class="command">msghdl_diag -x 03</div>
+                </div>
+                <div class="step">Restart replica servers:
+                    <div class="command">cadas_service_replica stop</div>
+                    <div class="command">cadas_service_replica start</div>
+                </div>
+            </div>
+
+            <div class="info">
+                <strong>Truncate Options:</strong>
+                <div class="command">-c</div> (remove records with timestamp higher than current time)
+                <div class="command">-t &lt;TIME&gt;</div> (remove records with timestamp higher than specified time)
+                <div class="command">-l &lt;LOCATION&gt;</div> (remove records after specified location)
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter" id="ch6">
+            <h2>6. Database Backup and Restoration</h2>
+
+            <h3>6.1 Database Backup</h3>
+            <div class="procedure">
+                <h4>Backup CADAS-ATS Database</h4>
+                <div class="step">Open terminal window and log in as any user</div>
+                <div class="step">For CD/DVD backup: Insert blank media</div>
+                <div class="step">Run backup:
+                    <div class="command">cadas_backup &lt;options&gt;</div>
+                </div>
+            </div>
+
+            <div class="info">
+                <strong>Backup Options:</strong>
+                <div class="command">-a, --all</div> (entire database - default)
+                <div class="command">-p, --parameters</div> (parameter databases only)
+                <div class="command">-m, --min</div> (essential parameters only)
+                <div class="command">-l, --local</div> (local computer backup)
+                <div class="command">--cd</div> (store on CD)
+                <div class="command">--dvd</div> (store on DVD)
+            </div>
+
+            <h3>6.2 Database Restoration</h3>
+
+            <div class="procedure">
+                <h4>Restore Database from File System</h4>
+                <div class="warning">
+                    <strong>Warning:</strong> This overwrites all existing CADAS-ATS databases and removes current data!
+                </div>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Change to directory containing database backup</div>
+                <div class="step">Run restore:
+                    <div class="command">sh restore_cadas_backup.sh &lt;options&gt;</div>
+                </div>
+                <div class="step">Check system status:
+                    <div class="command">cadas_status</div>
+                </div>
+                <div class="step">Restart replica servers:
+                    <div class="command">cadas_service_replica stop</div>
+                    <div class="command">cadas_service_replica start</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Restore Database from CD/DVD</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Insert CD/DVD with database backup</div>
+                <div class="step">Mount CD/DVD:
+                    <div class="command">mount /mnt/cdrom</div>
+                </div>
+                <div class="step">Change to CD directory:
+                    <div class="command">cd /mnt/cdrom/</div>
+                </div>
+                <div class="step">Run restore:
+                    <div class="command">sh restore_cadas_backup.sh &lt;options&gt;</div>
+                </div>
+                <div class="step">Unmount and eject:
+                    <div class="command">cd ; eject cdrom</div>
+                </div>
+                <div class="step">Check system status:
+                    <div class="command">cadas_status</div>
+                </div>
+                <div class="step">Restart replica servers</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapters 7–15: placeholders matching original structure -->
+        <div class="chapter" id="ch7">
+            <h2>7. Self-Contained Applications</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch8">
+            <h2>8. Configure Printing</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch9">
+            <h2>9. Web Page Tailoring</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch10">
+            <h2>10. AIXM Data Converter</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch11">
+            <h2>11. Licence File</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch12">
+            <h2>12. Transfer of Database Data</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch13">
+            <h2>13. Database Replication</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch14">
+            <h2>14. Collect Data for Problem Report</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <div class="chapter" id="ch15">
+            <h2>15. Troubleshooting</h2>
+            <div class="note"><strong>Note:</strong> Refer to the full CADAS-ATS Administrator Manual for detailed procedures.</div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <footer>
+            <p><b>CADAS-ATS Administrator Manual</b> | © FREQUENTIS COMSOFT 2021 | V1.2</p>
+            <p>FREQUENTIS COMSOFT GmbH | Wachhausstr. 5a, 76227 Karlsruhe, Germany</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>CCMS Administrative Procedures</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 14px;
+            border-radius: 0;
+        }
+
+        h2 {
+            color: var(--primary);
+            padding: 10px 12px;
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            margin: 20px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin: 16px 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: var(--dark);
+            margin: 12px 0 8px 0;
+            font-size: 0.98em;
+            font-weight: 600;
+        }
+
+        .procedure {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .procedure h4 {
+            margin-top: 0;
+            font-size: 0.95em;
+            color: var(--info);
+        }
+
+        .command {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', Consolas, monospace;
+            margin: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-left: 5px solid #ff9900;
+            font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            -webkit-overflow-scrolling: touch;
+            display: block;
+        }
+
+        .command::-webkit-scrollbar { height: 5px; }
+        .command::-webkit-scrollbar-track { background: #2d3748; border-radius: 4px; }
+        .command::-webkit-scrollbar-thumb { background: #ff9900; border-radius: 4px; }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid var(--info);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+        }
+
+        .step {
+            margin: 8px 0;
+            padding-left: 22px;
+            position: relative;
+            font-size: 0.97em;
+            line-height: 1.5;
+        }
+
+        .step:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .toc {
+            background-color: var(--light);
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border-bottom: none;
+            font-size: 1em;
+            color: var(--primary);
+        }
+
+        .toc ul { list-style-type: none; padding: 0; margin: 0; }
+        .toc li { margin: 2px 0; }
+
+        .toc a {
+            text-decoration: none;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95em;
+            min-height: 40px;
+        }
+
+        .toc a:active { background-color: rgba(0, 86, 179, 0.15); }
+
+        .chapter { margin-bottom: 28px; }
+
+        .image-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            margin: 12px 0;
+            border-radius: 5px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 14px;
+            border-top: 1px solid #ddd;
+            color: var(--secondary);
+            font-size: 0.85em;
+        }
+
+        b, strong { color: #c44500; font-weight: 700; }
+        .command b { color: #ffcc00; font-weight: 800; }
+        .warning strong, .note strong, .info strong { color: inherit; }
+        .warning b, .note b, .info b { color: #c44500; }
+
+        .back-top {
+            display: inline-block;
+            font-size: 0.8em;
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .command { -webkit-font-smoothing: antialiased; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HEADER - inline styles for Android WebView compatibility -->
+        <div style="text-align:center; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid #0056b3;">
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">CCMS</div>
+            <div style="color:#0056b3; font-size:1.4em; font-weight:700; line-height:1.3; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">Administrative Procedures</div>
+        </div>
+
+        <div class="toc" id="top">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#ch3">3. Linux OS Installation</a></li>
+                <li><a href="#ch4">4. FCO Application Installation</a></li>
+                <li><a href="#ch5">5. Spare Part Installation</a></li>
+                <li><a href="#ch6">6. Software Management</a></li>
+                <li><a href="#ch7">7. Linux Configuration Backup</a></li>
+                <li><a href="#ch8">8. System Management</a></li>
+                <li><a href="#ch9">9. Cluster Administration</a></li>
+                <li><a href="#ch10">10. Security</a></li>
+                <li><a href="#ch11">11. Troubleshooting</a></li>
+                <li><a href="#ch12">12. Common Actions</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="chapter" id="ch3">
+            <h2>3. Linux Operating System Installation</h2>
+
+            <div class="warning">
+                <strong>Important:</strong> Once the installation process has started, <b>all data on the hard disks is lost!</b>
+            </div>
+
+            <h3>3.1 Linux OS Installation</h3>
+
+            <div class="procedure">
+                <h4>Install Linux Operating System</h4>
+                <div class="step">Cancel the run-up and go to boot-menu</div>
+                <div class="step">Select booting from DVD</div>
+                <div class="step">Insert the Update/Kickstart medium and reboot</div>
+                <div class="step">Select appropriate installation option:
+                    <div class="command">Install &lt;platform&gt;</div>
+                    <div class="command">Install a FREQUENTIS COMSOFT server</div>
+                    <div class="command">Install a FREQUENTIS COMSOFT workstation</div>
+                    <div class="command">Install a FREQUENTIS COMSOFT cluster</div>
+                </div>
+                <div class="step">Press <b>Enter</b> to start installation</div>
+                <div class="step">Follow on-screen messages</div>
+                <div class="step">Reboot and remove CD/DVD when prompted</div>
+            </div>
+
+            <div class="info">
+                <strong>Default Users:</strong>
+                <div class="command">root</div> (password: root)
+                <div class="command">oper</div> (password: oper)
+            </div>
+
+            <div class="note">
+                <strong>Note:</strong> Change factory passwords after installation for security compliance.
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="chapter" id="ch4">
+            <h2>4. FCO Application Installation</h2>
+
+            <h3>4.1 Automatic Procedure</h3>
+
+            <div class="procedure">
+                <h4>Automatic Application Installation</h4>
+                <div class="step">Navigate to platform entry to install</div>
+                <div class="step">Click <b>OK</b> to start platform-specific installation</div>
+                <div class="step">For clusters: Select node type:
+                    <div class="command">primary</div>
+                    <div class="command">secondary</div>
+                </div>
+                <div class="step">Wait for installation to complete (up to 20 minutes for startup servers)</div>
+                <div class="step">System reboots automatically when finished</div>
+            </div>
+
+            <h3>4.2 Manual Procedure</h3>
+
+            <div class="procedure">
+                <h4>Manual Installation with Kickstart</h4>
+                <div class="step">Log in as user <b>root</b></div>
+                <div class="step">Insert FCO Kickstart medium and mount:
+                    <div class="command">mount /mnt/cdrom</div>
+                </div>
+                <div class="step">Change to installation directory:
+                    <div class="command">cd /mnt/cdrom/</div>
+                </div>
+                <div class="step">Run install script:
+                    <div class="command">bash ./install_system.sh</div>
+                </div>
+                <div class="step">Select platform to install</div>
+                <div class="step">For clusters: Select node type (primary/secondary)</div>
+                <div class="step">Wait for installation to complete</div>
+                <div class="step">Remove medium:
+                    <div class="command">cd; eject cdrom</div>
+                </div>
+                <div class="step">Reboot platform:
+                    <div class="command">reboot</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Install Configuration via USB</h4>
+                <div class="step">Follow manual procedure steps</div>
+                <div class="step">Use USB flash drive instead of CD/DVD</div>
+                <div class="step">Refer to section 7.2 for detailed USB procedure</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="chapter" id="ch5">
+            <h2>5. Spare Part Installation</h2>
+
+            <h3>5.1 Exchange a Platform</h3>
+
+            <div class="procedure">
+                <h4>Replace Hardware Platform</h4>
+                <div class="step">Replace hardware as per Maintenance Manual</div>
+                <div class="step">Install Linux OS if not already installed</div>
+                <div class="step">Follow application installation procedure</div>
+                <div class="step">Complete installation for concerned products</div>
+            </div>
+
+            <h3>5.2 Exchange a Startup Server</h3>
+
+            <div class="procedure">
+                <h4>Replace Startup Server</h4>
+                <div class="step">Follow platform exchange procedure</div>
+                <div class="step">Ensure network connectivity to other startup servers</div>
+                <div class="step">Verify configuration synchronization</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="chapter" id="ch6">
+            <h2>6. Software Management</h2>
+
+            <h3>6.1 Import Software Packages</h3>
+
+            <div class="procedure">
+                <h4>Import from CD/DVD</h4>
+                <div class="step">Select from Applications menu:
+                    <div class="command">CCMS/Import software packages from CD/DVD into repository</div>
+                </div>
+                <div class="step">Follow on-screen instructions</div>
+                <div class="step">Select distribution options after import</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Import from USB Flash Drive</h4>
+                <div class="step">Insert USB flash drive</div>
+                <div class="step">Mount USB storage device from Applications menu</div>
+                <div class="step">Select:
+                    <div class="command">CCMS/Import software packages from /mnt/memstick into repository</div>
+                </div>
+                <div class="step">Follow on-screen instructions</div>
+            </div>
+
+            <h3>6.2 Remove Software Packages</h3>
+
+            <div class="procedure">
+                <h4>Remove Packages from Repository</h4>
+                <div class="step">Select from Applications menu:
+                    <div class="command">CCMS/SwMgt: Remove software packages from repository</div>
+                </div>
+                <div class="step">Select repository</div>
+                <div class="step">Search for RPMs</div>
+                <div class="step">Select RPMs to remove and click <b>OK</b></div>
+                <div class="step">Confirm software removal</div>
+            </div>
+
+            <h3>6.3 Repository Synchronization</h3>
+
+            <div class="procedure">
+                <h4>Synchronize Repositories</h4>
+                <div class="step">Select from Applications menu:
+                    <div class="command">CCMS/SwMgt: Merge/Synchronise repositories</div>
+                </div>
+                <div class="step">Choose synchronization option:
+                    <div class="command">Synchronise repositories of all locations with master</div>
+                    <div class="command">Synchronise repositories of all locations</div>
+                    <div class="command">Synchronise repositories of own location with master</div>
+                    <div class="command">Synchronise repositories of own location</div>
+                </div>
+                <div class="step">Confirm selection</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="chapter" id="ch7">
+            <h2>7. Linux Configuration Backup</h2>
+
+            <div class="warning">
+                <strong>Note:</strong> Parameters, routing definitions, mailboxes and databases are <b>not saved</b> with this procedure!
+            </div>
+
+            <h3>7.1 Save Configuration on USB</h3>
+
+            <div class="procedure">
+                <h4>Backup Linux Configuration</h4>
+                <div class="step">Log in as configured user (usually <b>oper</b>)</div>
+                <div class="step">Become root:
+                    <div class="command">su -</div>
+                </div>
+                <div class="step">Plug in USB flash drive</div>
+                <div class="step">Mount USB flash drive</div>
+                <div class="step">Change to USB directory:
+                    <div class="command">cd /mnt/memstick</div>
+                </div>
+                <div class="step">Run save script:
+                    <div class="command">save_config.sh</div>
+                </div>
+                <div class="step">Verify backup:
+                    <div class="command">ls -al systems</div>
+                </div>
+                <div class="step">Unmount USB flash drive</div>
+                <div class="step">Remove USB flash drive</div>
+            </div>
+
+            <h3>7.2 Restore Configuration</h3>
+
+            <div class="procedure">
+                <h4>Restore from USB Flash Drive</h4>
+                <div class="step">Press <b>Ctrl+Alt+F2</b></div>
+                <div class="step">Log in as user <b>root</b></div>
+                <div class="step">Insert FCO Kickstart medium and mount:
+                    <div class="command">mount /mnt/cdrom</div>
+                </div>
+                <div class="step">Plug in USB flash drive with configuration data</div>
+                <div class="step">Mount USB flash drive if not automounted:
+                    <div class="command">python /mnt/cdrom/usbstick.py</div>
+                </div>
+                <div class="step">Change to USB directory:
+                    <div class="command">cd /mnt/memstick/</div>
+                </div>
+                <div class="step">Run install script:
+                    <div class="command">bash /mnt/cdrom/install_system.sh</div>
+                </div>
+                <div class="step">Select correct platform entry</div>
+                <div class="step">For clusters: Specify primary or secondary</div>
+                <div class="step">Unmount USB and remove media</div>
+                <div class="step">Reboot platform:
+                    <div class="command">reboot</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 8 -->
+        <div class="chapter" id="ch8">
+            <h2>8. System Management</h2>
+
+            <h3>8.1 Change Linux Password</h3>
+
+            <div class="procedure">
+                <h4>Change User Passwords</h4>
+                <div class="step">Login as user root:
+                    <div class="command">su -</div>
+                </div>
+                <div class="step">Change password:
+                    <div class="command">passwd &lt;username&gt;</div>
+                </div>
+                <div class="step">Repeat password for confirmation</div>
+            </div>
+
+            <h3>8.2 Monit Process Supervision</h3>
+
+            <div class="procedure">
+                <h4>Monitor Process Status</h4>
+                <div class="step">View current state:
+                    <div class="command">monit summary</div>
+                </div>
+                <div class="step">View detailed information:
+                    <div class="command">monit status</div>
+                </div>
+                <div class="step">Stop monit:
+                    <div class="command">systemctl stop monit</div>
+                </div>
+                <div class="step">Start monit:
+                    <div class="command">systemctl start monit</div>
+                </div>
+            </div>
+
+            <h3>8.3 Customer Data Distribution</h3>
+
+            <div class="procedure">
+                <h4>Distribute Customer Data</h4>
+                <div class="step">Access startup server as <b>root</b></div>
+                <div class="step">Store customer data in:
+                    <div class="command">/opt/ccms/sw/customer_data/&lt;software&gt;/&lt;system&gt;</div>
+                </div>
+                <div class="step">Distribute to all startup servers:
+                    <div class="command">/opt/ccms/bin/synchronize_customer_data</div>
+                </div>
+                <div class="step">Access local platforms</div>
+                <div class="step">Perform <b>Reconfigure Local Platform</b> in Applications/CCMS menu</div>
+            </div>
+
+            <h3>8.4 Software Update</h3>
+
+            <div class="procedure">
+                <h4>Update FCO Application Software</h4>
+                <div class="step">Add software packages to repositories on startup servers</div>
+                <div class="step">Use CCMS Configuration Editor to configure new software version</div>
+                <div class="step">Save and activate configuration</div>
+                <div class="step">Reboot or reconfigure all platforms involved</div>
+                <div class="step">Select <b>Reboot Local Platform</b> in Applications menu</div>
+            </div>
+
+            <div class="procedure">
+                <h4>Update System Software</h4>
+                <div class="step">Trigger reboot for automatic updates</div>
+                <div class="step">For manual update:
+                    <div class="command">yum update</div>
+                </div>
+                <div class="step">Confirm update: <b>y</b></div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 9 -->
+        <div class="chapter" id="ch9">
+            <h2>9. Cluster Administration</h2>
+
+            <h3>9.1 DRBD Status Information</h3>
+
+            <div class="procedure">
+                <h4>Check DRBD Status</h4>
+                <div class="step">View status information:
+                    <div class="command">cat /proc/drbd</div>
+                </div>
+            </div>
+
+            <h3>9.2 Linux-HA Cluster Management</h3>
+
+            <div class="procedure">
+                <h4>Start CRM Shell</h4>
+                <div class="step">Switch to user root:
+                    <div class="command">su -</div>
+                </div>
+                <div class="step">Start CRM shell:
+                    <div class="command">crm</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Manual Switchover</h4>
+                <div class="step">Set node to standby:
+                    <div class="command">crm node standby &lt;node&gt;</div>
+                </div>
+                <div class="step">Services stop on active node and start on other node</div>
+                <div class="step">Cancel standby state if needed:
+                    <div class="command">crm node online &lt;node&gt;</div>
+                </div>
+            </div>
+
+            <h3>9.3 Troubleshooting Clusters</h3>
+
+            <div class="procedure">
+                <h4>Resolve Split-Brain between Resources</h4>
+                <div class="step">Login as user <b>root</b></div>
+                <div class="step">Run <b>drbd_history</b> on both nodes</div>
+                <div class="step">Identify split-brain victim and survivor</div>
+                <div class="step">On victim: Unmanage cluster:
+                    <div class="command">crm_start_stop.sh cluster unmanage</div>
+                </div>
+                <div class="step">On victim: Disconnect DRBD:
+                    <div class="command">drbdadm up drbd0</div>
+                    <div class="command">drbdadm disconnect drbd0</div>
+                    <div class="command">drbdadm -- --discard-my-data connect drbd0</div>
+                </div>
+                <div class="step">On survivor: Promote to primary:
+                    <div class="command">drbdadm up drbd0</div>
+                    <div class="command">drbdadm primary drbd0</div>
+                </div>
+                <div class="step">On victim: Manage cluster and cleanup:
+                    <div class="command">crm_start_stop.sh cluster manage</div>
+                    <div class="command">crm resource meta drbd delete target-role</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Resource Clean-up</h4>
+                <div class="step">Login as user <b>root</b></div>
+                <div class="step">Cleanup resource:
+                    <div class="command">crm_resource cleanup &lt;resource&gt;</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 10 -->
+        <div class="chapter" id="ch10">
+            <h2>10. Security</h2>
+
+            <h3>10.1 AIDE Intrusion Detection</h3>
+
+            <div class="procedure">
+                <h4>Trigger AIDE Check Manually</h4>
+                <div class="step">Run manual check:
+                    <div class="command">aide --check</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Update AIDE Database</h4>
+                <div class="step">Update database:
+                    <div class="command">aide --update && mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz</div>
+                </div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 11 -->
+        <div class="chapter" id="ch11">
+            <h2>11. Troubleshooting</h2>
+
+            <h3>11.1 Collect Problem Report Data</h3>
+
+            <div class="procedure">
+                <h4>Gather Diagnostic Information</h4>
+                <div class="step">Open terminal window and log in as <b>root</b></div>
+                <div class="step">Ensure 15 GB disk space available</div>
+                <div class="step">Run collection script:
+                    <div class="command">collect_info.sh</div>
+                </div>
+                <div class="step">Repeat on all platforms</div>
+                <div class="step">Send archives and problem description to FCO</div>
+            </div>
+
+            <h3>11.2 Start Configuration Manager</h3>
+
+            <div class="procedure">
+                <h4>Access Without Applications Menu</h4>
+                <div class="step">Log in as configured user</div>
+                <div class="step">Start web browser</div>
+                <div class="step">Enter URL:
+                    <div class="command">http://&lt;startup server ip&gt;:19068</div>
+                </div>
+            </div>
+
+            <h3>11.3 Time Deviation</h3>
+
+            <div class="procedure">
+                <h4>Resolve Time Issues</h4>
+                <div class="step">Select from Applications/CCMS menu:
+                    <div class="command">Remove Drift File</div>
+                </div>
+                <div class="step">NTP daemon restarts automatically</div>
+                <div class="step">Wait for synchronization (up to 30 minutes)</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <!-- Chapter 12 -->
+        <div class="chapter" id="ch12">
+            <h2>12. Common Actions</h2>
+
+            <h3>12.1 USB Flash Drive Handling</h3>
+
+            <div class="procedure">
+                <h4>Mount USB Flash Drive Manually</h4>
+                <div class="step">Plug in USB flash drive</div>
+                <div class="step">Mount via shell:
+                    <div class="command">usbstick.py</div>
+                </div>
+                <div class="step">Or mount via Kickstart medium:
+                    <div class="command">mount /mnt/cdrom</div>
+                    <div class="command">python /mnt/cdrom/usbstick.py</div>
+                    <div class="command">umount /mnt/cdrom</div>
+                </div>
+            </div>
+
+            <div class="procedure">
+                <h4>Unmount USB Flash Drive</h4>
+                <div class="step">Ensure no processes accessing USB</div>
+                <div class="step">Unmount automatically mounted:
+                    <div class="command">umount /media/&lt;usbstickname&gt;</div>
+                </div>
+                <div class="step">Or unmount via shell:
+                    <div class="command">cd; usbstick.py</div>
+                </div>
+            </div>
+
+            <h3>12.2 Platform Reboot Requirements</h3>
+
+            <div class="info">
+                <strong>Reboot Required For:</strong>
+                <div class="command">New platform/CCMS RPM installation</div>
+                <div class="command">NVIDIA card driver installation</div>
+                <div class="command">Hostname, subnet, or IP address changes</div>
+                <div class="command">WAN/LAN interface modifications</div>
+                <div class="command">SNL configuration changes</div>
+                <div class="command">Autostart toggling</div>
+                <div class="command">Desktop count changes</div>
+                <div class="command">Keyboard layout modifications</div>
+            </div>
+
+            <h3>12.3 Memory Test</h3>
+
+            <div class="procedure">
+                <h4>Run Hardware Memory Test</h4>
+                <div class="step">Use <b>Memory test</b> option on Kickstart DVD</div>
+                <div class="step">Program <b>memtest</b> runs automatically</div>
+                <div class="step">Let test run until <b>Pass</b> reaches 100% at least once</div>
+                <div class="step">For thorough testing: Run for 24 hours</div>
+            </div>
+            <a class="back-top" href="#top">▲ Top</a>
+        </div>
+
+        <footer>
+            <p><b>CCMS Administrator Manual</b> | © FREQUENTIS COMSOFT 2021 | V1.0</p>
+            <p>FREQUENTIS COMSOFT GmbH | Wachhausstr. 5a, 76227 Karlsruhe, Germany</p>
+        </footer>
+    </div>
+</body>
+</html>
