@@ -1,6 +1,6 @@
 {
   "amhs": [
-        { "name": "AIDA MANUAL ADMIN", "fileName": "AIDA MANUAL ADMIN.html" },
+        "{ "name": "AIDA MANUAL ADMIN", "fileName": "AIDA MANUAL ADMIN.html" },"
         { "name": "CADAS MANUAL ADMIN", "fileName": "CADAS MANUAL ADMIN.html" },
     { "name": "CCMS MANUAL ADMIN", "fileName": "CCMS MANUAL ADMIN.html" },
     { "name": "CCMS MANUAL USER", "fileName": "CCMS MANUAL USER.html" },
